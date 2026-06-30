@@ -52,7 +52,6 @@ The system uses lightweight audio notifications only when necessary.
 
 
 
-
 ## Assets
 
 The following assets will be required for the development of the JU Campus Security and Incident Management System.
@@ -60,98 +59,34 @@ The following assets will be required for the development of the JU Campus Secur
 ### Icons
 
 #### Status Badges
->	Submitted
->	Under Investigation
->	Revision Required
->	Resolved
->	Emergency / High Priority
->	Draft
+Submitted, Under Investigation, Revision Required, Resolved, Emergency / High Priority, Draft
 
 #### Priority Indicators
->	High
->	Medium
->	Low
+High, Medium, Low
 
 #### Buttons
->	Submit Report
->	Save Draft
->	Cancel
->	Approve
->	Reject
->	Export
->	Resubmit
->	Confirm
+Submit Report, Save Draft, Cancel, Approve, Reject, Export, Resubmit, Confirm
 
 #### Form & Input Elements
->	Text Field
->	Text Area
->	Dropdown / Select
->	Date Picker
->	Time Picker
->	Checkbox
->	Radio Button
->	Toggle Switch
->	File Uploader
+Text Field, Text Area, Dropdown / Select, Date Picker, Time Picker, Checkbox, Radio Button, Toggle Switch, File Uploader
 
 #### Navigation
->	Home
->	Menu / Hamburger
->	Back Arrow
->	Forward Arrow
->	Expand / Collapse
->	Breadcrumb Chevron
->	More Options (kebab/ellipsis)
+Home, Menu / Hamburger, Back Arrow, Forward Arrow, Expand / Collapse, Breadcrumb Chevron, More Options (kebab/ellipsis)
 
 #### Report-Specific
->	Report ID Tag
->	Attachment / Paperclip
->	Comment / Reviewer Note
->	Timeline / History
->	Duplicate Warning
->	Audit Log
->	Investigation Case File
+Report ID Tag, Attachment / Paperclip, Comment / Reviewer Note, Timeline / History, Duplicate Warning, Audit Log, Investigation Case File
 
 #### Roles & Identity
->	Student
->	Gate Operator
->	Security Officer
->	Administrator
->	Avatar Placeholder
->	Badge / ID Card
+Student, Gate Operator, Security Officer, Administrator, Avatar Placeholder, Badge / ID Card
 
 #### Communication
->	Email
->	Message / Chat
->	Phone
->	Alert / Siren
->	Bell (Notification)
->	Send
+Email, Message / Chat, Phone, Alert / Siren, Bell (Notification), Send
 
 #### System & Feedback
->	Success / Checkmark
->	Error / Warning Triangle
->	Info
->	Loading / Spinner
->	Network Offline
->	Lock / Security
->	Unlock
->	Refresh / Sync
+Success / Checkmark, Error / Warning Triangle, Info, Loading / Spinner, Network Offline, Lock / Security, Unlock, Refresh / Sync
 
 #### Data & Analytics
->	Bar Chart
->	Pie Chart
->	Trend / Line Graph
->	Export to PDF
->	Export to CSV
->	Sort Ascending/Descending
+Bar Chart, Pie Chart, Trend / Line Graph, Export to PDF, Export to CSV, Sort Ascending/Descending
 
 #### Miscellaneous
->	Map / Campus Location
->	Building
->	Gate / Barrier
->	ID Badge Scan
->	Flashlight
->	Shield / Security
->	Archive
->	Trash / Restore
-
+Map / Campus Location, Building, Gate / Barrier, ID Badge Scan, Flashlight, Shield / Security, Archive, Trash / Restore
