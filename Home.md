@@ -1,6 +1,6 @@
 Welcome to the JU-Campus-Security-Incident-Management-System wiki!
 
-### Project Title
+## Project Title
 **JU Campus Security and Incident Management System**
 
 ### Team Information 
