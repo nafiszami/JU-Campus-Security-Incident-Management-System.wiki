@@ -25,3 +25,26 @@ The system supports multiple user roles, including Admin, Proctor, Security Offi
 - Web Application
 - Desktop Browser Support
 - Mobile Browser Support
+
+### Visual Style
+
+The system follows a modern and professional design that is easy to use for all users.The features are: 
+
+- Modern and professional interface
+- Clean and consistent layout
+- Role-based dashboards
+- University-themed color palette
+- Responsive dashboard layouts
+- Simple and user-friendly navigation
+
+
+### Audio Style
+
+The system uses lightweight audio notifications only when necessary.
+
+- Alert tone for high-priority (SOS) incident reports
+- Warning sound for restricted visitor detection
+- Silent operation for normal activities to maintain a professional environment
+
+
+
