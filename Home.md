@@ -12,4 +12,16 @@ Welcome to the JU-Campus-Security-Incident-Management-System wiki!
 6. Jannatul Ferdousi -  404
 
 
+##  Overview of the Project
 
+### Project Description
+
+The JU Campus Security and Incident Management System is a web-based application designed to improve campus safety by digitizing security operations within Jahangirnagar University. The system enables users to report incidents, manage visitors and vehicles, assign guard duties, monitor attendance, and maintain restricted visitor records.
+
+The system supports multiple user roles, including Admin, Proctor, Security Officer, Guard, Gate Operator, and Student, ensuring secure and role-based access to system functionalities.
+
+### Target Platform
+
+- Web Application
+- Desktop Browser Support
+- Mobile Browser Support
