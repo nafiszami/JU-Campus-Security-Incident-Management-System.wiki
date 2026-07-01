@@ -40,6 +40,6 @@
 |--------|---------------------------|
 | Research on Architectural Pattern | ARM, TIM, QIN, AA, MI, JF |
 | Coding Standards Document Preparation | ARM, TIM, QIN |
-| Documentation Document Preparation | AA, MI, JF |
+| Documentation Tools Document Preparation | AA, MI, JF |
 
 ---
