@@ -56,6 +56,23 @@ The system uses lightweight audio notifications only when necessary.
 
 The following assets will be required for the development of the JU Campus Security and Incident Management System.
 
+### Images
+
+The following image assets are required for the JU Campus Security and Incident Management System.
+
+| Image Asset | Description |
+|--------------|-------------|
+| Jahangirnagar University Logo | Official university logo used throughout the application. |
+| Application Logo | Official logo of the JU Campus Security and Incident Management System. |
+| Login Page Background | Background image displayed on the login page. |
+| Dashboard Banner | Banner image displayed on the main dashboard. |
+| Default User Avatar | Default profile image used when a user has not uploaded a profile picture. |
+| User Profile Photos | Profile images uploaded by users. |
+| Incident Evidence Images | Images uploaded by users as supporting evidence for incident reports. |
+| Empty State Illustrations | Illustrations displayed when no reports, visitors, guards, vehicles, or search results are available. |
+| Favicon | Browser icon representing the application. |
+
+
 ### Icons
 
 #### Status Badges
