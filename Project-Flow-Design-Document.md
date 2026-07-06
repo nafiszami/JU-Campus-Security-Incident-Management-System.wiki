@@ -1,18 +1,19 @@
-Welcome to the JU-Campus-Security-Incident-Management-System wiki!
+# Welcome to the JU-Campus-Security-Incident-Management-System wiki!
 
 ## Project Title
 **JU Campus Security and Incident Management System**
 
-### Team Information 
-1.  Abdur Rob Mridha - 347
+### Team Information
+1. Abdur Rob Mridha - 347
 2. Tamjidul Islam Mohim - 351
 3. Qazi Ibnul Nafis - 365
 4. Asha Akter - 380
 5. Mymuna Islam - 381
-6. Jannatul Ferdousi -  404
+6. Jannatul Ferdousi - 404
 
+---
 
-##  Overview of the Project
+## Overview of the Project
 
 ### Project Description
 
@@ -28,7 +29,7 @@ The system supports multiple user roles, including Admin, Proctor, Security Offi
 
 ### Visual Style
 
-The system follows a modern and professional design that is easy to use for all users.The features are: 
+The system follows a modern and professional design that is easy to use for all users.The features are:
 
 - Modern and professional interface
 - Clean and consistent layout
@@ -36,7 +37,6 @@ The system follows a modern and professional design that is easy to use for all 
 - University-themed color palette
 - Responsive dashboard layouts
 - Simple and user-friendly navigation
-
 
 ### Audio Style
 
@@ -46,11 +46,72 @@ The system uses lightweight audio notifications only when necessary.
 - Warning sound for restricted visitor detection
 - Silent operation for normal activities to maintain a professional environment
 
+---
+
+## Project Flow Screens and Flow
+
+### Project Flow Diagram
 
 
+### Screen Flow
 
+---
 
+## User Interface
 
+### User Login & Logout
+
+### Role-Based Access Control & Admin User Management
+
+### Submit Reports
+
+### View & Filter Reports
+
+### Assign Report
+
+### Update / Close Report
+
+### Register Visitor
+
+### Campus Entry & Exit Management
+
+### Restricted Visitor Management
+
+### Vehicle Entry and Exit
+
+### Guard Scheduling
+
+### Guard Attendance
+
+---
+
+## Usage
+
+### User Login & Logout
+
+### Role-Based Access Control & Admin User Management
+
+### Submit Reports
+
+### View & Filter Reports
+
+### Assign Report
+
+### Update / Close Report
+
+### Register Visitor
+
+### Campus Entry & Exit Management
+
+### Restricted Visitor Management
+
+### Vehicle Entry and Exit
+
+### Guard Scheduling
+
+### Guard Attendance
+
+---
 
 ## Assets
 
@@ -71,7 +132,6 @@ The following image assets are required for the JU Campus Security and Incident 
 | Incident Evidence Images | Images uploaded by users as supporting evidence for incident reports. |
 | Empty State Illustrations | Illustrations displayed when no reports, visitors, guards, vehicles, or search results are available. |
 | Favicon | Browser icon representing the application. |
-
 
 ### Icons
 
