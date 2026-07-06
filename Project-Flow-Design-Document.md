@@ -70,7 +70,11 @@ The system uses lightweight audio notifications only when necessary.
 
 ### Assign Report
 
+![Assign Report Screen](Resources/assign_report.jpg)
+
 ### Update / Close Report
+
+![Update Close Report Screen](Resources/update_close_report.jpg)
 
 ### Register Visitor
 ![Basic Ui Register Visitor](Resources/Register_visitor.jpg)
