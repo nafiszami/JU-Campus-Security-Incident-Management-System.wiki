@@ -136,7 +136,7 @@ The Campus Entry & Exit Management feature enables the Gate Operator to securely
 
 The **Restricted Visitor Management** feature enables the **Security Officer** to identify and manage individuals who are restricted from entering the campus. The system verifies visitors using their National ID or contact number and immediately displays a high-priority alert if a restricted visitor is detected. It shows the restriction reason, type, and validity period, recommends blocking entry, and allows the Gate Operator to submit an Exception Request when special permission is required. All activities, including requests and approval decisions, are recorded in the Audit Log for accountability.
 
----
+
 
 ### Vehicle Entry and Exit
 
