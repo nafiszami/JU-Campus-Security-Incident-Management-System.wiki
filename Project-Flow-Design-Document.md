@@ -51,6 +51,7 @@ The system uses lightweight audio notifications only when necessary.
 ## Project Flow Screens and Flow
 
 ### Project Flow Diagram
+![Project Flow Diagram](Resources/flow_diagramsvg.svg)
 
 
 ### Screen Flow
