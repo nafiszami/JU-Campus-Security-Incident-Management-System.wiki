@@ -144,9 +144,11 @@ The **Vehicle Entry and Exit** feature allows the **Gate Operator** to register,
 
 ### Guard Scheduling
 
+The Guard Scheduling feature enables the Security Officer to efficiently generate, manage, and monitor daily guard duty assignments across all university checkpoints. The system automatically creates duty rosters based on the availability of active guards, configured checkpoints, and assigned shifts, while also allowing manual adjustments when operational requirements change. Security Officers can manage guard leave, assign temporary guards or Ansar personnel, handle uncovered checkpoints, and maintain a complete scheduling history for accountability. All scheduling activities, including automatic assignments, manual overrides, leave-based reassignments, and temporary deployments, are recorded with timestamps to support auditing and operational transparency.
+
 ### Guard Attendance
 
----
+The Guard Attendance feature enables the Security Officer to monitor and record guard attendance based on the scheduled duty roster. Guards check in at the beginning of their assigned shift and check out upon completion, allowing the system to automatically determine attendance status such as Present, Late, or Absent. The Security Officer can view real-time attendance summaries, filter attendance records by date, checkpoint, shift, or status, and review individual attendance details linked directly to the corresponding duty assignment. The system maintains a complete attendance history, providing accurate records for performance monitoring, reporting, auditing, and future workforce planning.
 
 ## Assets
 
