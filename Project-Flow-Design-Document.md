@@ -73,8 +73,10 @@ The system uses lightweight audio notifications only when necessary.
 ### Update / Close Report
 
 ### Register Visitor
+![Basic Ui Register Visitor](Resources/Register_visitor.jpg)
 
 ### Campus Entry & Exit Management
+![Basic Ui Entry Exit](Resources/entry_exit.jpg)
 
 ### Restricted Visitor Management
 
@@ -101,9 +103,9 @@ The system uses lightweight audio notifications only when necessary.
 ### Update / Close Report
 
 ### Register Visitor
-
+The Register Visitor feature allows the Gate Operator to register visitors and temporary pass holders before they are granted access to the campus. The operator selects the appropriate visitor category, enters the required visitor and host information, and completes biometric registration if applicable. The system validates the information, checks the Restricted Visitor List, and generates a unique Visitor ID or Temporary Pass upon successful registration. All registration activities are recorded with timestamps for future verification, auditing, and security purposes.
 ### Campus Entry & Exit Management
-
+The Campus Entry & Exit Management feature enables the Gate Operator to securely record the entry and exit of university community members, registered visitors, and temporary pass holders. Individuals are verified using biometric authentication or their Visitor ID/Temporary Pass before access is granted. The system records the date, time, gate location, and operator information, updates the individual's campus status, and maintains a real-time record of who is currently inside the campus. It also prevents unauthorized, duplicate, or expired access attempts while maintaining a complete movement history for auditing and emergency response.
 ### Restricted Visitor Management
 
 ### Vehicle Entry and Exit
@@ -132,7 +134,7 @@ The following image assets are required for the JU Campus Security and Incident 
 | User Profile Photos | Profile images uploaded by users. |
 | Incident Evidence Images | Images uploaded by users as supporting evidence for incident reports. |
 | Empty State Illustrations | Illustrations displayed when no reports, visitors, guards, vehicles, or search results are available. |
-| Favicon | Browser icon representing the application. |
+| Favicon | Browser icon representing the application. 
 
 ### Icons
 
