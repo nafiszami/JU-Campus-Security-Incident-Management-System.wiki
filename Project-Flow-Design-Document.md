@@ -65,9 +65,9 @@ The system uses lightweight audio notifications only when necessary.
 ### Role-Based Access Control & Admin User Management
 
 ### Submit Reports
-
+![Submit Reports Screen](Resources/Submit%20Reports%20UI%20(%20Rough)%20.jpeg)
 ### View & Filter Reports
-
+![View & Filter Reports Screen](Resources/Reports%20Dashboard.jpeg)
 ### Assign Report
 
 ![Assign Report Screen](Resources/assign_report.jpg)
