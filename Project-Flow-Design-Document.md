@@ -1,9 +1,11 @@
 # Welcome to the JU-Campus-Security-Incident-Management-System wiki!
 
 ## Project Title
+
 **JU Campus Security and Incident Management System**
 
 ### Team Information
+
 1. Abdur Rob Mridha - 347
 2. Tamjidul Islam Mohim - 351
 3. Qazi Ibnul Nafis - 365
@@ -51,8 +53,8 @@ The system uses lightweight audio notifications only when necessary.
 ## Project Flow Screens and Flow
 
 ### Project Flow Diagram
-![Project Flow Diagram](Resources/flow_diagramsvg.svg)
 
+![Project Flow Diagram](Resources/flow_diagramsvg.svg)
 
 ### Screen Flow
 
@@ -61,14 +63,19 @@ The system uses lightweight audio notifications only when necessary.
 ## User Interface
 
 ### User Login & Logout
+
 ![User Login and Logout Screen](Resources/Login.jpg)
 
 ### Role-Based Access Control & Admin User Management
 
 ### Submit Reports
-![Submit Reports Screen](Resources/Submit%20Reports%20UI%20(%20Rough)%20.jpeg)
+
+![Submit Reports Screen](<Resources/Submit%20Reports%20UI%20(%20Rough)%20.jpeg>)
+
 ### View & Filter Reports
+
 ![View & Filter Reports Screen](Resources/Reports%20Dashboard.jpeg)
+
 ### Assign Report
 
 ![Assign Report Screen](Resources/assign_report.jpg)
@@ -78,20 +85,28 @@ The system uses lightweight audio notifications only when necessary.
 ![Update Close Report Screen](Resources/update_close_report.jpg)
 
 ### Register Visitor
+
 ![Basic Ui Register Visitor](Resources/Register_visitor.jpg)
 
 ### Campus Entry & Exit Management
+
 ![Basic Ui Entry Exit](Resources/entry_exit.jpg)
 
 ### Restricted Visitor Management
+
 ![Basic UI for Restricted Visitor management](Resources/restricted_visitor.jpeg)
 
 ### Vehicle Entry and Exit
+
 ![Basic UI for Vehicle Entry and Exit](Resources/vehicle_entry_exit.jpeg)
 
 ### Guard Scheduling
 
+![Basic Ui for Guard Scheduling](Resources/guard_scheduling.jpeg)
+
 ### Guard Attendance
+
+![Basic Ui for Guard Attendance](Resources/guard_attendance.jpeg)
 
 ---
 
@@ -110,9 +125,13 @@ The system uses lightweight audio notifications only when necessary.
 ### Update / Close Report
 
 ### Register Visitor
+
 The Register Visitor feature allows the Gate Operator to register visitors and temporary pass holders before they are granted access to the campus. The operator selects the appropriate visitor category, enters the required visitor and host information, and completes biometric registration if applicable. The system validates the information, checks the Restricted Visitor List, and generates a unique Visitor ID or Temporary Pass upon successful registration. All registration activities are recorded with timestamps for future verification, auditing, and security purposes.
+
 ### Campus Entry & Exit Management
+
 The Campus Entry & Exit Management feature enables the Gate Operator to securely record the entry and exit of university community members, registered visitors, and temporary pass holders. Individuals are verified using biometric authentication or their Visitor ID/Temporary Pass before access is granted. The system records the date, time, gate location, and operator information, updates the individual's campus status, and maintains a real-time record of who is currently inside the campus. It also prevents unauthorized, duplicate, or expired access attempts while maintaining a complete movement history for auditing and emergency response.
+
 ### Restricted Visitor Management
 
 ### Vehicle Entry and Exit
@@ -131,49 +150,60 @@ The following assets will be required for the development of the JU Campus Secur
 
 The following image assets are required for the JU Campus Security and Incident Management System.
 
-| Image Asset | Description |
-|--------------|-------------|
-| Jahangirnagar University Logo | Official university logo used throughout the application. |
-| Application Logo | Official logo of the JU Campus Security and Incident Management System. |
-| Login Page Background | Background image displayed on the login page. |
-| Dashboard Banner | Banner image displayed on the main dashboard. |
-| Default User Avatar | Default profile image used when a user has not uploaded a profile picture. |
-| User Profile Photos | Profile images uploaded by users. |
-| Incident Evidence Images | Images uploaded by users as supporting evidence for incident reports. |
-| Empty State Illustrations | Illustrations displayed when no reports, visitors, guards, vehicles, or search results are available. |
-| Favicon | Browser icon representing the application. 
+| Image Asset                   | Description                                                                                           |
+| ----------------------------- | ----------------------------------------------------------------------------------------------------- |
+| Jahangirnagar University Logo | Official university logo used throughout the application.                                             |
+| Application Logo              | Official logo of the JU Campus Security and Incident Management System.                               |
+| Login Page Background         | Background image displayed on the login page.                                                         |
+| Dashboard Banner              | Banner image displayed on the main dashboard.                                                         |
+| Default User Avatar           | Default profile image used when a user has not uploaded a profile picture.                            |
+| User Profile Photos           | Profile images uploaded by users.                                                                     |
+| Incident Evidence Images      | Images uploaded by users as supporting evidence for incident reports.                                 |
+| Empty State Illustrations     | Illustrations displayed when no reports, visitors, guards, vehicles, or search results are available. |
+| Favicon                       | Browser icon representing the application.                                                            |
 
 ### Icons
 
 #### Status Badges
+
 Submitted, Under Investigation, Revision Required, Resolved, Emergency / High Priority, Draft
 
 #### Priority Indicators
+
 High, Medium, Low
 
 #### Buttons
+
 Submit Report, Save Draft, Cancel, Approve, Reject, Export, Resubmit, Confirm
 
 #### Form & Input Elements
+
 Text Field, Text Area, Dropdown / Select, Date Picker, Time Picker, Checkbox, Radio Button, Toggle Switch, File Uploader
 
 #### Navigation
+
 Home, Menu / Hamburger, Back Arrow, Forward Arrow, Expand / Collapse, Breadcrumb Chevron, More Options (kebab/ellipsis)
 
 #### Report-Specific
+
 Report ID Tag, Attachment / Paperclip, Comment / Reviewer Note, Timeline / History, Duplicate Warning, Audit Log, Investigation Case File
 
 #### Roles & Identity
+
 Student, Gate Operator, Security Officer, Administrator, Avatar Placeholder, Badge / ID Card
 
 #### Communication
+
 Email, Message / Chat, Phone, Alert / Siren, Bell (Notification), Send
 
 #### System & Feedback
+
 Success / Checkmark, Error / Warning Triangle, Info, Loading / Spinner, Network Offline, Lock / Security, Unlock, Refresh / Sync
 
 #### Data & Analytics
+
 Bar Chart, Pie Chart, Trend / Line Graph, Export to PDF, Export to CSV, Sort Ascending/Descending
 
 #### Miscellaneous
+
 Map / Campus Location, Building, Gate / Barrier, ID Badge Scan, Flashlight, Shield / Security, Archive, Trash / Restore
