@@ -83,8 +83,10 @@ The system uses lightweight audio notifications only when necessary.
 ![Basic Ui Entry Exit](Resources/entry_exit.jpg)
 
 ### Restricted Visitor Management
+![Basic UI for Restricted Visitor management](Resources/restricted_visitor.jpeg)
 
 ### Vehicle Entry and Exit
+![Basic UI for Vehicle Entry and Exit](Resources/vehicle_entry_exit.jpeg)
 
 ### Guard Scheduling
 
