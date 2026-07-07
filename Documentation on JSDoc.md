@@ -3,6 +3,9 @@
 > Structured comments that power IDE tooltips, generate HTML docs, and validate types — without a separate documentation file.
  
 ---
+
+## Authors
+* Asha Akter, Mymuna Islam, Jannatul Ferdousi
  
 ## Table of Contents
  
@@ -494,6 +497,4 @@ This produces a fully-populated Storybook Docs page — description, interactive
 - [eslint-plugin-jsdoc — npm](https://www.npmjs.com/package/eslint-plugin-jsdoc)
 - [TypeScript JSDoc Reference](https://www.typescriptlang.org/docs/handbook/jsdoc-supported-types.html)
 - [A Guide to Storybook — dev.to](https://dev.to/austinwdigital/a-guide-to-storybook-ui-development-testing-and-documentation-3ogd)
-- [Storybook Tutorials](https://storybook.js.org/tutorials/)
-- [Chromatic Documentation](https://www.chromatic.com/docs/)
 - [Node.js Official Site](https://nodejs.org)
