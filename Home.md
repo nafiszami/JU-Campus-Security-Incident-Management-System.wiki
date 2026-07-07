@@ -2,7 +2,12 @@
 
 ## Project Title
 
-**JU Campus Security and Incident Management System**
+# JU Campus Security and Incident Management System
+
+**Course:** CSE 404 – Software Engineering and ISD Lab  
+**Department:** Computer Science and Engineering  
+**University:** Jahangirnagar University  
+**Batch:** 51
 
 ---
 
@@ -23,9 +28,9 @@
 
 ### Project Description
 
-The **JU Campus Security and Incident Management System** is a web-based application designed to improve campus safety by digitizing security operations within Jahangirnagar University. The system enables users to report incidents, manage visitors and vehicles, assign guard duties, monitor attendance, and maintain restricted visitor records.
+The **JU Campus Security and Incident Management System** is a web-based application designed to improve campus safety by digitizing security operations within Jahangirnagar University.
 
-The system supports multiple user roles, including **Administrator**, **Proctor**, **Security Officer**, **Guard**, **Gate Operator**, and **Student**, ensuring secure and role-based access to system functionalities.
+The system enables users to report incidents, manage visitors and vehicles, assign guard duties, monitor attendance, and maintain restricted visitor records. It supports multiple user roles, including **Administrator**, **Proctor**, **Security Officer**, **Guard**, **Gate Operator**, and **Student**, ensuring secure and role-based access to system functionalities.
 
 ---
 
@@ -58,6 +63,6 @@ The system supports multiple user roles, including **Administrator**, **Proctor*
 
 ---
 
-## Team Repository
+## Repository
 
-This wiki serves as the central documentation hub for the **JU Campus Security and Incident Management System**, containing design documents, coding standards, architectural artifacts, user interface designs, and other project-related documentation.
+This wiki serves as the central documentation hub for the **JU Campus Security and Incident Management System**. It contains the project's design documents, architecture, data flow diagrams, coding standards, user interface designs, usage documentation, and other development artifacts maintained throughout the software development lifecycle.
