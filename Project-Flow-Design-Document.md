@@ -118,7 +118,11 @@ The system uses lightweight audio notifications only when necessary.
 
 ### Submit Reports
 
+User (Student, Guard, or Security Officer) selects "Submit Report" and fills in the incident category, description, location, priority level, and optional evidence images; the system validates the required fields. If the category and description are provided and any attached evidence is within the allowed file size/type, a unique Report ID is generated, the report is stored with status "Submitted," a confirmation message is shown, and the assigned Proctor / Security Officer is notified; if a required field is missing, an error is shown and the report is not saved. Every report is linked to the submitting user's account, a category and description are mandatory, and reports marked "Emergency / High Priority" trigger an immediate alert notification in addition to the standard confirmation.
+
 ### View & Filter Reports
+
+User opens the Reports page; the system first checks the user's role to determine visibility scope — Admin, Proctor, and Security Officer can view all submitted reports, while a Student or Guard can view only the reports they personally submitted. The user then applies one or more filters (status, priority, category, date range) and/or a keyword search; the system queries the matching records and displays them as a paginated, sortable list. If no reports match the applied filters, an empty-state illustration is shown instead of a list; otherwise, each result appears with its Report ID, status badge, priority indicator, and submission date. Only authorized roles can view another user's reports, filters can be combined, and results can be sorted by date or priority.
 
 ### Assign Report
 
