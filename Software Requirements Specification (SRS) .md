@@ -30,8 +30,32 @@ Overall, this document acts as a shared source of truth for everyone involved in
 
 
 ### 1.3 Intended Use
+This SRS is created for all stakeholders involved in the development of the JU Campus Security and Incident Management System, including the development team, project supervisor, QA team, University Security Office, and prospective system maintainers.
+
+- The **development team** will use this SRS throughout system design and development.
+- The **QA team** will use it to prepare and perform tests, ensuring that all system requirements have been met.
+- The **project supervisor** will use it to track development progress and confirm the project stays within scope.
+- The **University Security Office** will use it to verify that the system satisfies the security management requirements of the university.
+- **Prospective system maintainers** may use it to learn about the system and to perform future maintenance.
+
+Overall, this SRS is the primary reference document throughout the software development lifecycle (SDLC) of this project.
 
 ### 1.4 Product Scope
+
+The JU Campus Security and Incident Management System (CSIMS) is an online application developed to facilitate the management of security operations at Jahangirnagar University. The primary goal of the product is to automate the currently manual methods of security operation management and provide a digital solution that allows security tasks to be performed more effectively and securely.
+
+The system consists of four main modules:
+
+1. **Incident Reporting** — submission, assignment, investigation, and resolution of security-related reports.
+2. **Visitor & Vehicle Entry Management** — visitor registration, restricted visitor management, campus entry/exit, and vehicle entry/exit.
+3. **Guard Management** — guard duty scheduling and attendance tracking.
+4. **Authentication & User Management** — login, session management, and role-based access control.
+
+The product is intended for use by administrators, security officers, security guards, gate operators, students, proctors, and other authorized university members, each with a specific role in the system. The system stores all information related to incidents, visitor and vehicle data, guard schedules and attendance, and user accounts in a central database.
+
+The primary aim of the project is to make campus security management more organized and effective by automating existing processes and providing timely, accurate information to authorized users.
+
+The product will be used exclusively within the boundaries of Jahangirnagar University and is focused only on the software aspects of security management. It will **not** include hardware elements such as CCTV cameras, nor will it integrate with any law enforcement agency. Biometric capture devices at gate checkpoints are included as part of the system's operating environment, since they are required to verify community members and recurring visitors during registration and campus entry/exit (see Features 5 and 6, and Section 2.3.1). The design is intended to be modular so that new features can be added in the future.
 
 
 ### 1.5 Risk Definitions
