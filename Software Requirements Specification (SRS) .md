@@ -6,9 +6,27 @@
 ## 1. Introduction
 
 ### 1.1 Purpose
+The purpose of this Software Requirements Specification (SRS) is to define the functional and non-functional requirements of the JU Campus Security and Incident Management System, a web-based application developed as part of the Software Engineering Lab course at Jahangirnagar University. The system is intended to modernize and streamline the daily operations of the university's Security Office by replacing the existing offline, paper-based workflow with a centralized, secure, and role-based digital system.
+
+Many security-related activities — incident reporting, visitor management, and emergency situation response — currently rely on manual documentation and older methods. These traditional approaches often lead to delays, inconsistencies, difficulty retrieving historical data, and limited transparency. The proposed system addresses these challenges by providing a secure and consistent platform where authorized users can report incidents, monitor security activities, manage visitor information, and generate reports efficiently.
+
+This SRS document represents a formal agreement between the development team, the project supervisor, and other stakeholders regarding the scope of the system. It specifies what the software must do, the services it will provide, the constraints under which it will operate, and the quality attributes it must satisfy.
+
+By documenting these requirements before development begins, the team reduces misunderstandings, lowers development risk, and ensures a consistent project direction. The document also provides a foundation for system verification and validation: the functional requirements defined in Section 3 will be used to design test cases, verify system behavior, and confirm that the completed application satisfies the agreed specifications.
+
+This SRS focuses solely on **what** the system should do, rather than **how** it will be implemented. Technical implementation details — software architecture, database schema, technology stack, API design, and deployment approach — are outside the scope of this document and will instead be documented in a separate Software Design Document (SDD).
 
 
 ### 1.2 Intended Audience
+This SRS is intended for multiple groups of readers, each with different responsibilities and levels of technical expertise. The document is structured so that both technical and non-technical stakeholders can understand the system from their own perspective.
+
+- **Development Team:** The six project members responsible for designing, implementing, and integrating the application will use this document as the primary reference throughout the development cycle. It defines the expected functionality of each module, clarifies system behavior, and establishes a shared understanding of project requirements.
+- **Project Supervisor:** The faculty member supervising and evaluating the project will use this document to assess the project's academic quality, completeness, and technical feasibility. The introductory sections give a clear, non-technical overview of the project's objectives and scope, while later sections present detailed requirements suitable for technical evaluation.
+- **Quality Assurance (QA) Team:** Members responsible for testing and validation will use the functional requirements, user stories, and acceptance criteria described in this document to prepare test plans and test cases. Each requirement serves as a measurable criterion for verifying correct system behavior.
+- **University Security Office and Administrative Stakeholders:** Representatives of the JU Security Office, university administration, and other interested parties may use this document to understand the system requirements. Since these readers may not have a technical background, the introductory sections explain the system's purpose, scope, and overall functionality using accessible language.
+- **Future Developers and Maintainers:** Developers working on future versions of the application can use this SRS to understand the original requirements, design intentions, feature boundaries, and rationale behind major functional decisions, simplifying future maintenance and knowledge transfer.
+
+Overall, this document acts as a shared source of truth for everyone involved in the project, ensuring a common understanding of objectives, requirements, and expected outcomes.
 
 
 ### 1.3 Intended Use
