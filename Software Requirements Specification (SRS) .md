@@ -84,10 +84,178 @@ The system shall implement authentication, role-based access control, data valid
 ### 3.1 Functional Requirements
 
 #### 3.1.1 Submit Reports
-> *[Add description here]*
+> 
+
+**As an** authorized user
+**I want** to submit a security-related report with sufficient detail and supporting evidence
+**So that** the appropriate authority can review the information, investigate the issue, take necessary action, and maintain an official record of the event.
+
+Students submit *Incident Reports* (theft, harassment, suspicious activity, vandalism, accidents, etc.); Gate Operators submit *Gate Security Reports* (unauthorized entry attempts, visitor irregularities, gate violations); Security Officers submit *Operational* and *Investigation Reports* (investigation documentation, patrol outcomes, case resolutions).
+
+**Acceptance Criteria**
+
+**FR-1.1 — Successful Report Submission**
+**Given** an authenticated user has permission to submit reports,
+**When** the user completes all required fields and selects Submit,
+**Then** the system shall generate a unique Report ID, save the report, assign the status **Submitted**, record the submission timestamp, and notify the responsible Security Officer.
+
+**FR-1.2 — Missing Required Information**
+**Given** the user is submitting a report,
+**When** one or more mandatory fields are incomplete,
+**Then** the system shall prevent submission, highlight the missing fields, and display descriptive validation messages.
+
+**FR-1.3 — Upload Supporting Evidence**
+**Given** the report includes supporting images or documents,
+**When** the uploaded files satisfy the permitted file type and size restrictions,
+**Then** the system shall securely store the attachments and associate them with the submitted report.
+
+**FR-1.4 — Invalid Attachment**
+**Given** the user uploads an unsupported file format or an oversized attachment,
+**When** validation occurs,
+**Then** the system shall reject the attachment, explain the reason for rejection, and allow the user to upload another valid file.
+
+**FR-1.5 — Duplicate Report Detection**
+**Given** a similar report has recently been submitted,
+**When** another user submits substantially similar information,
+**Then** the system shall warn the user about the possible duplicate while allowing submission if the user confirms it represents a separate incident.
+
+**FR-1.6 — Report Assigned for Investigation**
+**Given** a new report has been submitted,
+**When** a Security Officer reviews the report,
+**Then** the system shall assign the report to an investigating officer and update its status to **Under Investigation**.
+
+**FR-1.7 — Report Returned for Revision**
+**Given** a submitted report contains incomplete or unclear information,
+**When** the Security Officer requests additional information,
+**Then** the system shall change the report status to **Revision Required**, notify the original submitter, and allow the report to be updated and resubmitted.
+
+**FR-1.8 — Report Resolved**
+**Given** an investigation has been completed,
+**When** the Security Officer closes the report,
+**Then** the system shall update the report status to **Resolved**, record the resolution details, reviewing officer, and closure timestamp, and notify the original submitter.
+
+**FR-1.9 — View My Reports**
+**Given** the authenticated user has previously submitted reports,
+**When** the user accesses My Reports,
+**Then** the system shall display all reports submitted by that user, including the Report ID, report type, submission date, priority level, and current status.
+
+**FR-1.10 — Report Editing Restriction**
+**Given** a report is currently Under Investigation or Resolved,
+**When** the original submitter attempts to edit the report,
+**Then** the system shall prevent modification unless the report has been returned for revision by a Security Officer.
+
+**FR-1.11 — Unauthorized Report Access**
+**Given** a user attempts to access another user's restricted report,
+**When** authorization is verified,
+**Then** the system shall deny access, record the attempt in the audit log, and display an authorization error without revealing report information.
+
+**FR-1.12 — Emergency Report Handling**
+**Given** a submitted report is classified as High Priority or Emergency,
+**When** the report is successfully submitted,
+**Then** the system shall immediately notify all available Security Officers and place the report at the top of the investigation queue.
+
+**FR-1.13 — Network Failure During Submission**
+**Given** the user is submitting a report,
+**When** a temporary network interruption occurs before submission is completed,
+**Then** the system shall preserve the entered information where possible, prevent duplicate report creation, and allow the user to retry submission after the connection is restored.
+
+**FR-1.14 — System Audit Logging**
+**Given** a report is created, updated, submitted, assigned, reviewed, resolved, or returned for revision,
+**When** the action is completed,
+**Then** the system shall record the responsible user's identity, action performed, timestamp, and affected Report ID in the audit log.
+
+**Business Rules:** Only authenticated and authorized users may submit reports; every report shall be assigned a unique Report ID and associated with its submitter and submission timestamp; reports may include supporting evidence such as images or PDF documents; reports shall remain editable only until they enter the review process unless returned for revision; every report shall be permanently archived and included in the system audit history; Security Officers shall be responsible for reviewing, assigning, updating, and resolving submitted reports.
+
+---
+
+
 
 #### 3.1.2 View & Filter Reports
-> *[Add description here]*
+
+**As an** authorized user
+**I want** to search, filter, and view submitted reports
+**So that** I can quickly locate relevant information, monitor report progress, and make informed decisions without manually browsing large amounts of data.
+
+**Acceptance Criteria**
+
+**FR-2.1 — View Report Dashboard**
+**Given** the user has successfully logged into the system,
+**When** the user navigates to the Reports Dashboard,
+**Then** the system shall display all reports accessible to that user's role.
+
+**FR-2.2 — Filter Reports by Status**
+**Given** multiple reports exist,
+**When** the user selects a report status such as Submitted, Under Investigation, Revision Required, or Resolved,
+**Then** the system shall display only reports matching the selected status.
+
+**FR-2.3 — Filter Reports by Category**
+**Given** reports belong to different categories,
+**When** the user selects one or more categories,
+**Then** the system shall display only reports belonging to those categories.
+
+**FR-2.4 — Search Reports**
+**Given** multiple reports are stored in the system,
+**When** the user searches using a Report ID, report title, keyword, or location,
+**Then** the system shall display all matching reports.
+
+**FR-2.5 — Filter Reports by Date Range**
+**Given** reports exist across multiple dates,
+**When** the user specifies a start date and end date,
+**Then** the system shall display reports submitted within the selected period.
+
+**FR-2.6 — View Report Details**
+**Given** a report appears in the search results,
+**When** the user selects the report,
+**Then** the system shall display the complete report, including description, attachments, status history, assigned Security Officer, reviewer comments, and timestamps.
+
+**FR-2.7 — Student Views Own Reports**
+**Given** a student has previously submitted reports,
+**When** the student accesses My Reports,
+**Then** the system shall display only reports submitted by that student.
+
+**FR-2.8 — Security Officer Views High-Priority Reports**
+**Given** multiple reports with different priority levels exist,
+**When** the Security Officer filters reports by High Priority,
+**Then** the system shall display all unresolved high-priority reports sorted by submission time.
+
+**FR-2.9 — Unauthorized Report Access**
+**Given** a user attempts to access a report outside their permission level,
+**When** authorization is verified,
+**Then** the system shall deny access and display an authorization error without exposing report information.
+
+**FR-2.10 — No Matching Reports**
+**Given** no reports satisfy the selected search or filter criteria,
+**When** the search is performed,
+**Then** the system shall display a message indicating that no matching reports were found.
+
+**FR-2.11 — Sort Reports**
+**Given** multiple reports are displayed,
+**When** the user chooses a sorting option such as Newest First, Oldest First, Highest Priority, or Recently Updated,
+**Then** the system shall reorder the displayed reports accordingly.
+
+**FR-2.12 — Export Filtered Reports**
+**Given** a filtered report list is displayed,
+**When** an authorized Security Officer or Administrator selects Export,
+**Then** the system shall generate a downloadable report containing only the currently filtered results.
+
+**FR-2.13 — View Report Status Timeline**
+**Given** a report has undergone multiple status changes,
+**When** the user opens the report details,
+**Then** the system shall display a chronological timeline showing status updates, reviewer actions, timestamps, and assigned officers.
+
+**FR-2.14 — Real-Time Report Updates**
+**Given** the Report dashboard is open,
+**When** a report's status is updated by a Security Officer,
+**Then** the dashboard shall automatically refresh the affected report without requiring a manual page reload.
+
+**FR-2.15 — Audit Logging**
+**Given** an authorized user views or exports report information,
+**When** the action is completed,
+**Then** the system shall record the user's identity, action performed, timestamp, and accessed report information in the system audit log.
+
+**Business Rules:** Users shall only view reports permitted by their assigned role; Students may access only their own submitted reports; Gate Operators may access only gate-related reports and reports explicitly shared with their role; Security Officers and Administrators may access all reports; reports shall not be permanently deleted from the system; filtering and searching shall not modify report data; all report access activities shall be recorded in the audit log.
+
+---
 
 #### 3.1.3 Assign Report
 > *[Add description here]*
