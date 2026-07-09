@@ -1,11 +1,11 @@
-# Meeting Minutes 1
+# Meeting Minutes 3
 
 **Date:** 09-July-2026  
 **Time:** 3:10pm  
 **Location:** CSE-201 LAB  
 **End Time:** 3:50pm  
 
-**Meeting Chair:** Mymuna Islam 
+**Meeting Chair:** Mymuna Islam  
 **Meeting Notetaker:** Jannatul Ferdousi  
 
 ---
