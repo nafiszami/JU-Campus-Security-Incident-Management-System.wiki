@@ -13,7 +13,7 @@
 ## Attendees
 
 | Initials | Name |
-|----------|------|
+|---|---|
 | ARM | Abdur Rob Mridha |
 | TIM | Tamjidul Islam Mohim |
 | QIN | Qazi Ibnul Nafis |
@@ -26,7 +26,7 @@
 ## Decisions
 
 | Category | Decision |
-|----------|----------|
+|---|---|
 | **Programming Language** | JavaScript |
 | **Frontend Framework** | React.js |
 | **Backend Framework** | Express.js (Node.js) |
@@ -37,8 +37,6 @@
 ## Actions
 
 | Action | Allocated Team Member(s) | Deadline |
-|--------|--------------------------|----------|
+|---|---|---|
 | Coding Standards Selection | ARM, TIM, QIN | 28/06/2026 |
 | Documentation Tools Selection | AA, MI, JF | 28/06/2026 |
-
----
