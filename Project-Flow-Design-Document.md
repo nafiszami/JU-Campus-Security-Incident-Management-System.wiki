@@ -112,9 +112,12 @@ The system uses lightweight audio notifications only when necessary.
 
 ## Usage
 
-### User Login & Logout
+### User Login & Logout 
+
+This feature manages secure user access to the JU Campus Security Incident Management System. All registered users, including Admin, Proctor, Security Officer, Patrol Guard, Gate Operator, Hall Provost, and Student, must log in using their university email address and password. After successful login, the system redirects users to their role-specific dashboard and allows access only to the features permitted for their role. Users can log out at any time, and inactive sessions are automatically expired for security. The system also provides secure error messages for invalid login attempts and allows logged-in users to change their passwords while enforcing password strength requirements.
 
 ### Role-Based Access Control & Admin User Management
+
 
 ### Submit Reports
 
