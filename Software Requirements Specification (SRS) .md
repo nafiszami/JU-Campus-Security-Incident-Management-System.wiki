@@ -91,8 +91,65 @@ The system shall implement authentication, role-based access control, data valid
 
 ### 2.2 User Needs
 
+The following user needs have been identified for CSIMS. These needs directly drive the functional requirements defined in Section 3.
+
+**Admin** needs the ability to create and manage user accounts, assign roles, and control access permissions without requiring developer intervention. The Admin also needs to monitor user activities and ensure that only authorized personnel can access system resources.
+
+**Proctor** needs visibility into overall campus security activities. The Proctor requires access to incident reports, visitor records, guard management information, and security summaries to monitor campus safety and ensure that security operations are functioning effectively.
+
+**Security Officer** needs a centralized platform to receive, review, assign, and manage incident reports submitted by users. They need the ability to update report statuses, monitor visitor activities, maintain restricted visitor records, and manage guard schedules and attendance records efficiently.
+
+**Guard** needs a simple interface to view assigned schedules, record attendance, and perform daily security responsibilities. Guards need clear information about their duties and assigned working hours, the ability to notify the Security Officer if unable to attend an assigned schedule, and a way to report any unusual occurrence or security-related incident.
+
+**Gate Operator** needs a fast and efficient way to register visitors, record visitor entry and exit, and manage vehicle entry and exit information. They also need immediate warnings when a restricted visitor attempts to enter the campus, and the ability to notify the appropriate authority when unable to attend duty.
+
+**Student** needs a straightforward mechanism to submit incident reports and track the status of submitted reports, and expects reports to be handled efficiently and transparently by the Security Office.
+
+Overall, users require a secure, reliable, and easy-to-use system that improves campus safety, reduces manual paperwork, and provides accurate records of security-related activities.
 
 ### 2.3 Operating Environment
+
+#### 2.3.1 Hardware Platform
+
+- **Desktop Computers:** Intel Core i3 processor or equivalent, 4 GB RAM, 128 GB SSD or higher.
+- **Laptop Computers:** Intel Core i3 processor or equivalent, 4 GB RAM, 128 GB SSD or higher.
+- **Mobile Devices:** Android devices running Android 9.0 and above, and iOS devices running iOS 13 and above.
+- **Biometric Devices (Gate Checkpoints):** Fingerprint or equivalent biometric capture devices connected to Gate Operator workstations, required for enrolling and verifying community members and recurring visitors (Construction Workers, Contractors, Local Residents with Temporary Passes, Recurring Vendors/Shop Owners) during registration and campus entry/exit (see Features 5 and 6).
+
+#### 2.3.2 Operating System and Versions
+
+- **Windows:** Windows 10 (64-bit) and Windows 11 (64-bit)
+- **macOS:** macOS Catalina (10.15) and above
+- **Linux:** Ubuntu 20.04 LTS and above
+- **Mobile Platforms:** Android 9.0 and above, iOS 13 and above
+
+#### 2.3.3 Software Components and Applications
+
+The system shall operate through modern web browsers, including Google Chrome, Mozilla Firefox, Microsoft Edge, and Safari (latest stable versions of each). No additional software installation shall be required other than a supported web browser.
+
+#### 2.3.4 Database Compatibility
+
+The system shall utilize **MySQL 8.0 or above**. The database shall provide persistent storage for incident reports, visitor records, vehicle information, guard schedules, attendance records, and user accounts.
+
+#### 2.3.5 Interoperability
+
+The system shall use RESTful APIs and JSON data interchange standards to facilitate communication between the frontend, backend, and database components. The architecture shall support future integration with third-party university systems, if required.
+
+#### 2.3.6 Network Requirements
+
+The system shall require a stable Internet or university intranet connection for normal operation.
+
+- Minimum recommended bandwidth: 5 Mbps
+- Supported connections: Ethernet and Wi-Fi
+- The system shall support simultaneous access by multiple authorized users.
+
+#### 2.3.7 Security Considerations
+
+- TLS/SSL encryption for secure data transmission
+- Role-Based Access Control (RBAC) for authorized system access
+- Password hashing and secure authentication mechanisms
+- Compatibility with standard firewall and network security solutions
+- Audit logging for critical security-related activities, including restricted visitor management and user administration
 
 
 ### 2.4 Constraints
