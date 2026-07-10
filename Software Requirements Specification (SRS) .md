@@ -1,11 +1,13 @@
 # Software Requirements Specification (SRS)
+
 ## JU Campus Security and Incident Management System
- 
+
 **Course:** CSE 404 – Software Engineering and ISD Lab, Jahangirnagar University
 
 ## 1. Introduction
 
 ### 1.1 Purpose
+
 The purpose of this Software Requirements Specification (SRS) is to define the functional and non-functional requirements of the JU Campus Security and Incident Management System, a web-based application developed as part of the Software Engineering Lab course at Jahangirnagar University. The system is intended to modernize and streamline the daily operations of the university's Security Office by replacing the existing offline, paper-based workflow with a centralized, secure, and role-based digital system.
 
 Many security-related activities — incident reporting, visitor management, and emergency situation response — currently rely on manual documentation and older methods. These traditional approaches often lead to delays, inconsistencies, difficulty retrieving historical data, and limited transparency. The proposed system addresses these challenges by providing a secure and consistent platform where authorized users can report incidents, monitor security activities, manage visitor information, and generate reports efficiently.
@@ -16,8 +18,8 @@ By documenting these requirements before development begins, the team reduces mi
 
 This SRS focuses solely on **what** the system should do, rather than **how** it will be implemented. Technical implementation details — software architecture, database schema, technology stack, API design, and deployment approach — are outside the scope of this document and will instead be documented in a separate Software Design Document (SDD).
 
-
 ### 1.2 Intended Audience
+
 This SRS is intended for multiple groups of readers, each with different responsibilities and levels of technical expertise. The document is structured so that both technical and non-technical stakeholders can understand the system from their own perspective.
 
 - **Development Team:** The six project members responsible for designing, implementing, and integrating the application will use this document as the primary reference throughout the development cycle. It defines the expected functionality of each module, clarifies system behavior, and establishes a shared understanding of project requirements.
@@ -28,8 +30,8 @@ This SRS is intended for multiple groups of readers, each with different respons
 
 Overall, this document acts as a shared source of truth for everyone involved in the project, ensuring a common understanding of objectives, requirements, and expected outcomes.
 
-
 ### 1.3 Intended Use
+
 This SRS is created for all stakeholders involved in the development of the JU Campus Security and Incident Management System, including the development team, project supervisor, QA team, University Security Office, and prospective system maintainers.
 
 - The **development team** will use this SRS throughout system design and development.
@@ -57,22 +59,22 @@ The primary aim of the project is to make campus security management more organi
 
 The product will be used exclusively within the boundaries of Jahangirnagar University and is focused only on the software aspects of security management. It will **not** include hardware elements such as CCTV cameras, nor will it integrate with any law enforcement agency. Biometric capture devices at gate checkpoints are included as part of the system's operating environment, since they are required to verify community members and recurring visitors during registration and campus entry/exit (see Features 5 and 6, and Section 2.3.1). The design is intended to be modular so that new features can be added in the future.
 
-
 ### 1.5 Risk Definitions
+
 The following risks have been identified as potential threats to campus security operations. The system requirements defined in this document are designed to reduce or mitigate these risks.
 
-| Risk ID | Risk Description | Potential Impact |
-|---|---|---|
-| R1 | Unauthorized access to the system by unapproved users | Exposure of sensitive security information and misuse of system functions |
-| R2 | Loss or corruption of incident report records | Security incidents may go uninvestigated or unresolved |
-| R3 | Failure to track visitor entry and exit records accurately | Unauthorized individuals may remain on campus without detection |
-| R4 | Failure to identify restricted visitors during entry | Potential security threats may gain access to campus facilities |
-| R5 | Inaccurate or missing vehicle entry records | Difficulty tracking vehicles involved in security incidents |
-| R6 | Guard attendance not properly recorded | Lack of accountability and inability to verify guard presence |
-| R7 | Incorrect guard scheduling | Security coverage gaps may occur in important campus locations |
-| R8 | Unauthorized modification of reports or user information | Loss of data integrity and trustworthiness of system records |
-| R9 | System downtime or database failure | Disruption of daily campus security operations |
-| R10 | Weak access control mechanisms | Users may gain access to functions beyond their authorized role |
+| Risk ID | Risk Description                                           | Potential Impact                                                          |
+| ------- | ---------------------------------------------------------- | ------------------------------------------------------------------------- |
+| R1      | Unauthorized access to the system by unapproved users      | Exposure of sensitive security information and misuse of system functions |
+| R2      | Loss or corruption of incident report records              | Security incidents may go uninvestigated or unresolved                    |
+| R3      | Failure to track visitor entry and exit records accurately | Unauthorized individuals may remain on campus without detection           |
+| R4      | Failure to identify restricted visitors during entry       | Potential security threats may gain access to campus facilities           |
+| R5      | Inaccurate or missing vehicle entry records                | Difficulty tracking vehicles involved in security incidents               |
+| R6      | Guard attendance not properly recorded                     | Lack of accountability and inability to verify guard presence             |
+| R7      | Incorrect guard scheduling                                 | Security coverage gaps may occur in important campus locations            |
+| R8      | Unauthorized modification of reports or user information   | Loss of data integrity and trustworthiness of system records              |
+| R9      | System downtime or database failure                        | Disruption of daily campus security operations                            |
+| R10     | Weak access control mechanisms                             | Users may gain access to functions beyond their authorized role           |
 
 The system shall implement authentication, role-based access control, data validation, and secure data storage mechanisms to minimize these risks.
 
@@ -81,6 +83,7 @@ The system shall implement authentication, role-based access control, data valid
 ## 2. Overall Description
 
 ### 2.1 User Classes and Characteristics
+
 - **Admin:** Full system access. Creates and manages all user accounts, assigns roles, and controls access permissions across the entire system without requiring developer intervention. Monitors user activities and ensures that only authorized personnel can access system resources. Responsible for overall system integrity and audit oversight.
 - **Proctor:** Supervisory oversight role. Has read-only visibility into overall campus security activities, including incident reports, visitor records, guard management information, and security summaries. Does not create or modify operational records but uses the system to monitor campus safety and verify that security operations are functioning effectively.
 - **Security Officer:** Operational management role. Receives, reviews, assigns, and manages incident reports submitted by users. Updates report statuses, monitors visitor activities, maintains the restricted visitor list, manages guard schedules and attendance records, and configures peak event modes. Does not access system-level configuration reserved for Admin.
@@ -151,12 +154,9 @@ The system shall require a stable Internet or university intranet connection for
 - Compatibility with standard firewall and network security solutions
 - Audit logging for critical security-related activities, including restricted visitor management and user administration
 
-
 ### 2.4 Constraints
 
-
 ### 2.5 Assumptions
-
 
 ---
 
@@ -165,13 +165,14 @@ The system shall require a stable Internet or university intranet connection for
 ### 3.1 Functional Requirements
 
 #### 3.1.1 Submit Reports
-> 
+
+>
 
 **As an** authorized user
 **I want** to submit a security-related report with sufficient detail and supporting evidence
 **So that** the appropriate authority can review the information, investigate the issue, take necessary action, and maintain an official record of the event.
 
-Students submit *Incident Reports* (theft, harassment, suspicious activity, vandalism, accidents, etc.); Gate Operators submit *Gate Security Reports* (unauthorized entry attempts, visitor irregularities, gate violations); Security Officers submit *Operational* and *Investigation Reports* (investigation documentation, patrol outcomes, case resolutions).
+Students submit _Incident Reports_ (theft, harassment, suspicious activity, vandalism, accidents, etc.); Gate Operators submit _Gate Security Reports_ (unauthorized entry attempts, visitor irregularities, gate violations); Security Officers submit _Operational_ and _Investigation Reports_ (investigation documentation, patrol outcomes, case resolutions).
 
 **Acceptance Criteria**
 
@@ -248,8 +249,6 @@ Students submit *Incident Reports* (theft, harassment, suspicious activity, vand
 **Business Rules:** Only authenticated and authorized users may submit reports; every report shall be assigned a unique Report ID and associated with its submitter and submission timestamp; reports may include supporting evidence such as images or PDF documents; reports shall remain editable only until they enter the review process unless returned for revision; every report shall be permanently archived and included in the system audit history; Security Officers shall be responsible for reviewing, assigning, updating, and resolving submitted reports.
 
 ---
-
-
 
 #### 3.1.2 View & Filter Reports
 
@@ -340,6 +339,7 @@ Students submit *Incident Reports* (theft, harassment, suspicious activity, vand
 
 #### 3.1.3 Assign Report
 
+<<<<<<< HEAD
 **As a** Security Officer
 **I want** to assign incident reports to the appropriate security officer or response team
 **So that** each reported incident can be investigated by the responsible personnel and resolved efficiently.
@@ -408,8 +408,16 @@ Students submit *Incident Reports* (theft, harassment, suspicious activity, vand
 
 ---
 
+=======
+> _[Add description here]_
+
+#### 3.1.4 Update / Close Report
+
+> _[Add description here]_
+>>>>>>> 614132a (added user story for guard scheduling and attendance)
 
 #### 3.1.5 Register Visitor
+
 **As a** Gate Operator
 **I want** to register visitors and temporary pass holders entering Jahangirnagar University campus
 **So that** their identity, purpose of visit, authorization status, and, where applicable, biometric information can be recorded and verified before access is granted.
@@ -459,7 +467,9 @@ Students submit *Incident Reports* (theft, harassment, suspicious activity, vand
 **Business Rules:** The Gate Operator shall select a visitor category before registration, from: Guardian/Parent, Guest Visitor, Alumni, Event Participant, Delivery Personnel, Construction Worker, Contractor, Local Resident with Temporary Pass, and Vendor/Shop Owner; mandatory information varies by category; every successful registration generates a unique Visitor ID or Temporary Pass ID with an automatically recorded date and time; pre-registered recurring visitors are retrievable by National ID or Temporary Pass ID; Peak Mode may be activated during admission campaigns or major events; all registrations are checked against the Restricted Visitor List before completion; biometric verification is **mandatory** for Construction Workers, Contractors, and Local Residents with Temporary Passes; **optional or Administrator-configurable** for recurring Vendors/Shop Owners; **not required** for Guardians/Parents, Guest Visitors, Alumni, Event Participants, or one-time Delivery Personnel; biometric templates are securely stored and used only for identity verification and campus security purposes; every biometric verification attempt, successful or failed, is recorded in the audit log.
 
 ---
+
 #### 3.1.6 Campus Entry & Exit Management
+
 **As a** Gate Operator
 **I want** to record the entry and exit of university community members, visitors, and temporary pass holders
 **So that** the university can securely control campus access, maintain an accurate record of individuals currently on campus, and preserve entry and exit history for security, auditing, and emergency response purposes.
@@ -640,18 +650,132 @@ Students submit *Incident Reports* (theft, harassment, suspicious activity, vand
 ---
 
 #### 3.1.9 Guard Scheduling
-> *[Add description here]*
+
+**As a** Security Officer  
+**I want** the system to automatically generate and maintain daily guard duty assignments based on available personnel, checkpoints, and shifts  
+**So that** campus security posts remain adequately staffed while minimizing manual scheduling effort.
+
+**Acceptance Criteria**
+
+**FR-9.1 — Automatic Daily Roster Generation**  
+**Given** active guards and checkpoints exist in the system,  
+**When** the daily roster generation process runs,  
+**Then** the system shall automatically assign available guards to checkpoints across all configured shifts and make the generated roster available to the Security Officer.
+
+**FR-9.2 — Handling Insufficient Guards**  
+**Given** the system is generating the daily roster,  
+**When** the number of available guards is insufficient to cover all checkpoint and shift combinations,  
+**Then** the system shall assign guards where possible, mark uncovered assignments as **Unassigned**, and notify the Security Officer of the affected checkpoints and shifts.
+
+**FR-9.3 — Guard Views Assigned Duty**  
+**Given** the daily roster has been generated,  
+**When** a Guard accesses the scheduling dashboard,  
+**Then** the system shall display the guard's assigned checkpoint and shift for the day, or display **"No duty assigned for today"** if no assignment exists.
+
+**FR-9.4 — Reassigning Duties After Guard Leave**  
+**Given** a guard has been assigned to a shift,  
+**When** the Security Officer marks the guard as **On Leave** for a specific date,  
+**Then** the system shall remove the guard from the roster, attempt to assign an available replacement, and if no replacement is available, mark the assignment as **Unassigned** and notify the Security Officer.
+
+**FR-9.5 — Manual Roster Override**  
+**Given** an automatically generated roster exists,  
+**When** the Security Officer manually changes a guard's checkpoint or shift assignment,  
+**Then** the system shall update the roster and record the change, including the officer's identity, timestamp, and reason for the modification.
+
+**FR-9.6 — Including Temporary Guards**  
+**Given** temporary personnel are required for a specified period,  
+**When** a temporary guard or Ansar member is added and assigned an active date range,  
+**Then** the system shall include that individual in roster generation only during the specified active period.
+
+**FR-9.7 — Expiring Temporary Assignments**  
+**Given** a temporary guard's active period has ended,  
+**When** future rosters are generated,  
+**Then** the system shall exclude the temporary guard from all new assignments and notify the Security Officer that the temporary assignment has expired.
+
+**FR-9.8 — Including Newly Added Checkpoints**  
+**Given** a new checkpoint has been added to the system,  
+**When** the next roster is generated,  
+**Then** the system shall include the checkpoint in the scheduling process and attempt to assign a guard to it. If no guard is available, the assignment shall be marked **Unassigned** and the Security Officer shall be notified.
+
+**FR-9.9 — Excluding Deactivated Guards**  
+**Given** a guard account has been deactivated,  
+**When** future rosters are generated,  
+**Then** the system shall exclude the guard from all assignments and notify the Security Officer if the removal results in uncovered checkpoint or shift assignments.
+
+**FR-9.10 — Viewing the Scheduling Exception Log**  
+**Given** scheduling exceptions have occurred,  
+**When** the Security Officer accesses the exception log,  
+**Then** the system shall display a chronological record of leave actions, manual overrides, temporary personnel additions, and assignment changes, including the date, reason, and responsible officer.
+
+**Business Rules:** Only active guards shall be eligible for automatic roster generation; deactivated guards and guards on approved leave shall not be assigned to any shift during their inactive period; temporary guards and Ansar members shall only be considered for scheduling within their configured active date range; each checkpoint and shift combination shall have at most one assigned guard unless multiple guards are explicitly configured for that checkpoint; every duty assignment shall be linked to a specific date, checkpoint, shift, and guard; manual roster changes performed by a Security Officer shall override automatically generated assignments and shall be recorded in the audit log with the responsible officer, timestamp, and reason; uncovered checkpoint and shift combinations shall be marked as **Unassigned** and shall generate a notification to the Security Officer; newly added checkpoints shall automatically participate in future roster generation; scheduling exception records, including leave requests, manual overrides, temporary personnel additions, assignment changes, and unassigned duties, shall be retained for auditing purposes.
+
+---
 
 #### 3.1.10 Guard Attendance
-> *[Add description here]*
+
+**As a** Security Officer  
+**I want** the system to record and monitor guard attendance based on scheduled duty assignments  
+**So that** guard presence, punctuality, and shift completion can be tracked accurately.
+
+**Acceptance Criteria**
+
+**FR-10.1 — Guard Successfully Checks In**  
+**Given** a guard has a duty assignment for the current shift,  
+**When** the guard checks in before or at the scheduled start time,  
+**Then** the system shall record the check-in time and mark the attendance status as **Present**.
+
+**FR-10.2 — Guard Checks In Late**  
+**Given** a guard has a duty assignment for the current shift,  
+**When** the guard checks in after the scheduled shift start time,  
+**Then** the system shall record the check-in time and automatically mark the attendance status as **Late**.
+
+**FR-10.3 — Guard Successfully Checks Out**  
+**Given** a guard has already checked in for the current shift,  
+**When** the guard checks out at the end of the shift,  
+**Then** the system shall record the check-out time and update the attendance record accordingly.
+
+**FR-10.4 — Preventing Check-Out Without Check-In**  
+**Given** a guard has not checked in for the current shift,  
+**When** the guard attempts to check out,  
+**Then** the system shall reject the action and display an appropriate error message.
+
+**FR-10.5 — Automatically Marking Absence**  
+**Given** a guard is scheduled for a shift,  
+**When** the shift ends without a check-in being recorded,  
+**Then** the system shall automatically mark the guard's attendance status as **Absent**.
+
+**FR-10.6 — Guard Views Attendance History**  
+**Given** attendance records exist for the guard,  
+**When** the guard accesses the attendance page,  
+**Then** the system shall display the attendance history, including the duty date, checkpoint, shift, check-in time, check-out time, and attendance status.
+
+**FR-10.7 — Viewing Daily Attendance Summary**  
+**Given** attendance records have been generated for a specific date,  
+**When** the Security Officer accesses the attendance dashboard,  
+**Then** the system shall display all scheduled guards along with their assigned checkpoint, shift, check-in time, check-out time, and attendance status.
+
+**FR-10.8 — Filtering Attendance Records**  
+**Given** attendance records exist in the system,  
+**When** the Security Officer applies filters such as date or checkpoint,  
+**Then** the system shall display only the attendance records matching the selected criteria.
+
+**FR-10.9 — Linking Attendance to Scheduled Assignments**  
+**Given** a guard has been assigned to a checkpoint and shift,  
+**When** attendance is recorded,  
+**Then** the system shall link the attendance entry to the corresponding duty assignment for auditing and reporting purposes.
+
+**Business Rules:** Attendance records shall only be created for guards with a scheduled duty assignment; a guard may check in and check out only once for each scheduled assignment; check-out shall not be permitted unless a valid check-in exists; attendance status shall be determined automatically based on the scheduled shift time (Present, Late, or Absent); if no check-in is recorded before the scheduled shift ends, the system shall automatically mark the guard as **Absent**; every attendance record shall be linked to its corresponding duty assignment, checkpoint, shift, and duty date; all attendance updates, including check-in, check-out, automatic absence marking, and any manual modifications by an authorized Security Officer, shall be recorded in the audit log; attendance records shall be retained for reporting, auditing, and performance evaluation purposes.
+
+---
 
 #### 3.1.11 User Login & Logout
-> *[Add description here]*
+
+> _[Add description here]_
 
 #### 3.1.12 Role-Based Access Control & Admin User Management
-> *[Add description here]*
+
+> _[Add description here]_
 
 ---
 
 ### 3.2 Non-Functional Requirements
-
