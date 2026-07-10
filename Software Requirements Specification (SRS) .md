@@ -470,11 +470,109 @@ Students submit *Incident Reports* (theft, harassment, suspicious activity, vand
 
 ---
 
-#### 3.1.7 Restricted Visitor Management
-> *[Add description here]*
+#### Feature 7 — Restricted Visitor Management
 
-#### 3.1.8 Vehicle Entry and Exit
-> *[Add description here]*
+**As a** Security Officer
+**I want** to add an individual to the restricted visitor list along with the reason, restriction type, and validity period
+**So that** unauthorized or banned individuals can be prevented from entering the university premises.
+
+**Acceptance Criteria**
+
+**FR-7.1 — Adding a New Restricted Visitor**
+**Given** an individual has violated university regulations,
+**When** I access the Restricted Visitor Management interface and provide their full name, National ID or Student ID, contact information, reason for restriction, restriction type (temporary or permanent), start date, end date (for temporary restrictions), and remarks,
+**Then** the system shall store the restriction information, display a confirmation message, add the visitor to the restricted visitor list, and record the action in the audit log.
+
+**FR-7.2 — Handling Temporary Restrictions**
+**Given** the restriction is temporary,
+**When** I specify a start date and an end date,
+**Then** the system shall activate the restriction only within the defined period, and shall automatically remove the visitor's restricted status once the end date is reached during periodic validation.
+
+**FR-7.3 — Blocking Restricted Visitors During Entry**
+**Given** a visitor exists in the restricted visitor database,
+**When** I attempt to register or check in the visitor,
+**Then** the system shall prevent the entry process and display the visitor's information, the reason for restriction, the restriction duration, and the recommended action for the Gate Operator.
+
+**FR-7.4 — Requesting Exceptional Entry Permission**
+**Given** a restricted visitor requires entry,
+**When** I select the exception request option and provide the purpose of the visit, date and time of entry, hosting authority, and supporting remarks,
+**Then** the system shall notify the Security Officer and the Proctor for approval, mark the request status as Pending, give the Gate Operator a confirmation message, and store the request in the system.
+
+**FR-7.5 — Approving or Rejecting Exception Requests**
+**Given** a pending exception request exists,
+**When** I review the request and approve or reject it,
+**Then** the system shall allow entry only for the approved date and time on approval, or keep the visitor restricted and notify the Gate Operator on rejection.
+
+**FR-7.6 — Maintaining Security Audit Logs**
+**Given** any restriction-related action occurs,
+**When** the action is completed,
+**Then** the system shall record the responsible user, the action performed, the timestamp, and relevant visitor information, and shall allow an Admin to search and review all restriction-related activities.
+
+**Business Rules:** All registrations shall be checked against the Restricted Visitor List before completion; visitors listed in the Restricted Visitor List shall not be allowed entry without Security Officer approval; every restriction-related action shall be recorded in the audit log.
+
+---
+
+#### Feature 8 — Vehicle Entry and Exit
+
+**As a** Gate Operator
+**I want** to register, verify, and manage vehicle entry and exit records within the university campus
+**So that** vehicle movements can be monitored, unauthorized access can be prevented, and accurate security records can be maintained.
+
+**Acceptance Criteria**
+
+**FR-8.1 — Registering a Vehicle Entry**
+**Given** a vehicle arrives at a university entry point,
+**When** I access the Vehicle Entry and Exit interface and provide the vehicle registration number, vehicle type, owner/driver's name and contact information, visitor category, purpose of visit, host/destination, and expected exit time,
+**Then** the system shall register the vehicle and create a new entry record.
+
+**FR-8.2 — Handling Student, Faculty, and Staff Vehicles**
+**Given** the vehicle belongs to a student, faculty member, or university staff,
+**When** the vehicle registration number is verified,
+**Then** the system shall allow entry according to the registered user information.
+
+**FR-8.3 — Handling Visitor Vehicles**
+**Given** a visitor arrives with a private vehicle,
+**When** the visitor information and host details are provided,
+**Then** the system shall record both the visitor and vehicle information before granting access.
+
+**FR-8.4 — Handling Government and Official Vehicles**
+**Given** a government official or an authorized organization enters the campus,
+**When** the official vehicle details are verified,
+**Then** the system shall provide priority handling and record the visit as an official entry.
+
+**FR-8.5 — Handling Delivery and Service Vehicles**
+**Given** a delivery person, contractor, or service provider enters the campus,
+**When** the purpose of the visit and destination are confirmed,
+**Then** the system shall issue temporary access and record the vehicle information for security purposes.
+
+**FR-8.6 — Recording Vehicle Exit**
+**Given** a vehicle is leaving the campus,
+**When** I record the vehicle exit,
+**Then** the system shall update the corresponding entry record with the exit date and time.
+
+**FR-8.7 — Viewing Vehicle Movement History**
+**Given** I have appropriate authorization,
+**When** I access the vehicle management section,
+**Then** I shall be able to search and review previous vehicle entry and exit records for security monitoring and auditing purposes.
+
+**FR-8.8 — Handling Restricted or Blacklisted Vehicles**
+**Given** a vehicle is listed in the restricted or blacklisted vehicle database,
+**When** I attempt to register the vehicle for campus entry,
+**Then** the system shall display a warning message, prevent the vehicle from entering, highlight the registration number as restricted, notify the Gate Operator of the restriction reason, alert the Security Officer of the attempted entry, and record the attempt in the audit log.
+
+**FR-8.9 — Issuing a Temporary Vehicle Pass**
+**Given** a visitor, contractor, or event participant requires short-term vehicle access,
+**When** the Gate Operator verifies the necessary information,
+**Then** the system shall issue a temporary vehicle pass with a specified validity period.
+
+**FR-8.10 — Handling Emergency Vehicles**
+**Given** an emergency vehicle such as an ambulance, fire service, or police vehicle arrives at the campus,
+**When** the vehicle is identified as an authorized emergency service,
+**Then** the system shall grant immediate entry and record the visit as an emergency vehicle movement.
+
+**Business Rules:** Every vehicle entry and exit transaction is logged with a timestamp; blacklisted vehicles are blocked at entry and reported to the Security Officer; emergency vehicles receive immediate entry while still being recorded for audit purposes.
+
+---
 
 #### 3.1.9 Guard Scheduling
 > *[Add description here]*
