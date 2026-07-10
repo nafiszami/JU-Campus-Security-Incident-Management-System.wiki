@@ -1071,3 +1071,48 @@ Students submit _Incident Reports_ (theft, harassment, suspicious activity, vand
 ---
 
 ### 3.2 Non-Functional Requirements
+
+#### 3.2.1 Performance Requirements
+
+1. **Response Time:** The system should respond to any user action within 2 seconds. Loading pages such as incident lists or guard rosters should take no more than 500 milliseconds with up to 100 concurrent users.
+2. **Scalability:** If the number of users suddenly increases by 20% during busy periods, the system should continue to operate smoothly without slowing down.
+3. **Analytics Loading:** The analytics dashboard should fully load within 5 seconds when viewing data for the current academic year.
+4. **Report Generation:** When a user requests a PDF report, it should be ready to download within 30 seconds, even if it covers a full year of data.
+
+#### 3.2.2 Safety Requirements
+
+1. **User Data Protection:** The system must keep all user data — such as incident reports and complaints — safe and private so that no unauthorized person can access or misuse it.
+2. **Transaction Integrity:** If the system crashes or loses connection while saving data, it should either save everything completely or save nothing at all, so that no data is left in a broken or incomplete state.
+3. **Anonymous Complaint Protection:** If a student submits a complaint anonymously, the system must never reveal their identity to anyone — not even to Admins or Security Officers.
+
+#### 3.2.3 Security Requirements
+
+1. **User Authentication:** Every user must log in with their credentials before accessing the system. The system shall only allow users to access features that match their role and block everything else.
+2. **Data Encryption:** All sensitive information sent between the user's device and the server must be encrypted so that no one can read it in transit.
+3. **Password Protection:** Passwords must never be stored as plain text; they must always be stored in a secure hashed format so that even if the database is accessed, passwords cannot be read.
+4. **Session Management:** If a user stays inactive for a certain period, their session should automatically expire and they should be logged out. Once logged out, the old session cannot be reused.
+5. **Audit Logging:** Every important action in the system — such as logging in, changing a role, updating an incident status, or modifying the restricted-visitor list — must be recorded with the user's name and the time it happened.
+
+#### 3.2.4 Software Quality Attributes
+
+1. **Usability:** The system should be simple and easy to use. At least 90% of users should find it satisfying based on feedback surveys.
+2. **Reliability:** The system should be available 99.9% of the time. If the connection drops, the system should attempt to reconnect automatically and inform the user of what is happening.
+3. **Mobile Friendly:** The screens used by Guards and Gate Operators must work properly on mobile phones without needing to scroll sideways or zoom in.
+4. **Easy to Learn:** A new user should be able to complete a basic task — such as submitting a report or logging a visitor — just by looking at the screen, without needing training.
+5. **Consistent Design:** All pages across the system should look and behave consistently, so users do not feel confused when switching between sections.
+
+#### 3.2.5 Maintainability Requirements
+
+1. **Modular Structure:** Each part of the system should be built separately so that fixing or updating one part does not break the others.
+2. **Shared Services Documentation:** Common features like login, notifications, and audit logging should be clearly documented before development so all team members build them the same way.
+3. **Build Order:** Core shared features must be built and tested first, before other modules that depend on them are developed.
+4. **Single Audit System:** There should be only one central logging system used by all modules; no module should create its own separate way of recording events.
+
+#### 3.2.6 Business Rules
+
+1. **Role-Based Access:** Only users whose accounts are created by the Admin can log in. Each user can only access the features allowed for their role.
+2. **Incident Workflow:** Every incident must go through a fixed set of steps — Reported → Under Investigation → Resolved → Closed. No step can be skipped and no step can go backward.
+3. **Guard Scheduling:** A guard cannot be assigned to two different locations at the same time. The system must automatically reject any schedule that causes such a conflict.
+4. **Blacklist Warning:** If a visitor or vehicle on the restricted list tries to enter the campus, the system must immediately show a clear warning to the Gate Operator and record the attempt.
+5. **Easy Configuration:** The Admin should be able to add new users, halls, cameras, locations, and incident categories from within the system without any need for code changes.
+6. **Database Efficiency:** The system must use proper database indexing so that searches stay fast as data grows. Analytics queries must only look at the data within the date range selected by the user.
