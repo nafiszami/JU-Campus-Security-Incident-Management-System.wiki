@@ -884,6 +884,8 @@ Students submit _Incident Reports_ (theft, harassment, suspicious activity, vand
 
 #### 3.1.11 User Login & Logout
 
+**FR-11.1 User Login**
+
 **As a** Registered User
 **I want** to log in using my juniv email address and password
 **So that** I can securely access the system according to my assigned role.
@@ -983,6 +985,8 @@ Students submit _Incident Reports_ (theft, harassment, suspicious activity, vand
 
 
 #### 3.1.12 Role-Based Access Control & Admin User Management
+
+**FR-12.1 Creating User Accounts**
 
 **As an** Admin
 **I want** to create user accounts and assign roles
