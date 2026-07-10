@@ -452,7 +452,7 @@ Students submit _Incident Reports_ (theft, harassment, suspicious activity, vand
 
 #### 3.1.3 Assign Report
 
-<<<<<<< HEAD
+
 **As a** Security Officer
 **I want** to assign incident reports to the appropriate security officer or response team
 **So that** each reported incident can be investigated by the responsible personnel and resolved efficiently.
