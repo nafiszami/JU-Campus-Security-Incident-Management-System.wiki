@@ -156,7 +156,120 @@ The system shall require a stable Internet or university intranet connection for
 
 ### 2.4 Constraints
 
+#### 2.4.1 Role-Based Access Restriction
+
+Users shall only be able to access functions and data permitted for their assigned role. All access control shall be enforced on the server side.
+
+#### 2.4.2 Institutional Email Verification
+
+Student and teacher accounts shall only be created using valid university institutional email addresses. During registration, the system shall verify the entered email against the university's authorized user database before allowing account creation. Administrative accounts (Admin, Security Officer, Proctor, Gate Operator, and Guard) shall be created and managed by the Admin.
+
+#### 2.4.3 Campus-Only Deployment
+
+The system is intended for deployment within Jahangirnagar University's internal network environment and is not designed for multi-campus operation.
+
+#### 2.4.4 Digital-Only Operation
+
+The system shall operate entirely through a web browser and shall not require physical security hardware such as biometric devices or RFID readers.
+
+#### 2.4.5 Fixed User Roles
+
+The system shall support only the predefined roles:
+
+- Admin
+- Security Officer
+- Gate Operator
+- Guard
+- Student
+- Proctor
+
+#### 2.4.6 Predefined Checkpoints
+
+Guard scheduling shall be performed only for checkpoints that have been created and maintained by the Admin.
+
+#### 2.4.7 Automatic Scheduling Dependency
+
+Daily roster generation depends on the availability of active guards and checkpoints stored in the database. The system cannot guarantee full coverage if available personnel are insufficient.
+
+#### 2.4.8 Internet/Network Dependency
+
+Users must have access to the university network and the application server to use system functionality, including notifications and real-time updates.
+
+#### 2.4.9 Session-Based Authentication
+
+Authentication shall be session-based and users must log in using valid credentials issued by the Admin.
+
+#### 2.4.10 Password Security
+
+Passwords shall never be stored in plaintext and must be protected using one-way hashing mechanisms.
+
+#### 2.4.11 Attachment Restrictions
+
+Incident report attachments shall be limited to supported file types and maximum file sizes defined by the system administrator.
+
+#### 2.4.12 No Payroll or HR Functions
+
+The system shall not manage employee salaries, payroll processing, promotions, recruitment, or other human resource activities.
+
+#### 2.4.13 No Analytics Module
+
+Advanced analytics, predictive reporting, and statistical dashboards are outside the scope of the current system.
+
+#### 2.4.14 Real-Time Notification Dependency
+
+Real-time notifications require an active connection between the client and server. Delayed delivery may occur if the user is offline.
+
+#### 2.4.15 Historical Data Preservation
+
+Deactivated users shall not be removed from historical records to preserve audit trails and operational history.
+
+---
+
 ### 2.5 Assumptions
+
+#### 2.5.1 User Information Availability
+
+It is assumed that the university maintains accurate records of authorized users, including their institutional email addresses and role information, for account verification and management.
+
+#### 2.5.2 Reliable Network Access
+
+It is assumed that users have access to the university network and a web browser when using the system.
+
+#### 2.5.3 Accurate Data Entry
+
+It is assumed that users enter accurate and truthful information when submitting incident reports, visitor records, vehicle records, attendance data, and scheduling updates.
+
+#### 2.5.4 Defined Checkpoints Exist
+
+It is assumed that all security checkpoints are defined and maintained by the Admin before roster generation takes place.
+
+#### 2.5.5 Guard Availability Is Updated
+
+It is assumed that guard availability, leave status, activation status, and temporary assignments are updated in the system before roster generation.
+
+#### 2.5.6 Sufficient Personnel Records Exist
+
+It is assumed that all active guards and temporary personnel are properly registered in the database before being scheduled.
+
+#### 2.5.7 Notification Service Availability
+
+It is assumed that the notification service and server infrastructure are operational when real-time notifications are generated.
+
+#### 2.5.8 Security Policies Remain Stable
+
+It is assumed that the university's security procedures, reporting workflow, and role responsibilities remain generally unchanged during system operation.
+
+#### 2.5.9 System Clock Accuracy
+
+It is assumed that the server date and time are correctly maintained, as scheduling, attendance, notifications, and audit logs depend on accurate timestamps.
+
+#### 2.5.10 Database Availability
+
+It is assumed that the database server is available and functioning properly during normal system operation.
+
+#### 2.5.11 Valid Login Credentials
+
+It is assumed that all users are provided with valid login credentials through the system's registration or account provisioning process before attempting to access the system.
 
 ---
 
@@ -370,7 +483,6 @@ Students submit _Incident Reports_ (theft, harassment, suspicious activity, vand
 
 ---
 
-
 #### 3.1.4 Update / Close Report
 
 **As a** Security Officer
@@ -409,12 +521,14 @@ Students submit _Incident Reports_ (theft, harassment, suspicious activity, vand
 ---
 
 =======
+
 > _[Add description here]_
 
 #### 3.1.4 Update / Close Report
 
 > _[Add description here]_
->>>>>>> 614132a (added user story for guard scheduling and attendance)
+>
+> > > > > > > 614132a (added user story for guard scheduling and attendance)
 
 #### 3.1.5 Register Visitor
 
