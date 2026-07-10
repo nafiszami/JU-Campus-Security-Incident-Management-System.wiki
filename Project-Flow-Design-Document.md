@@ -119,6 +119,7 @@ This feature manages secure user access to the JU Campus Security Incident Manag
 
 ### Role-Based Access Control & Admin User Management
 
+This feature allows the Admin to manage user accounts and control system access based on user roles. The Admin can create new accounts, assign or update roles, and deactivate accounts when necessary without deleting any existing data. The system automatically checks user permissions whenever a page or feature is accessed, ensuring that users can only perform actions allowed for their assigned roles. In addition, all users can update their own profile information, while only the Admin can change user roles and email addresses. This feature helps maintain system security, proper access control, and efficient user management.
 
 ### Submit Reports
 
