@@ -67,6 +67,7 @@ The system uses lightweight audio notifications only when necessary.
 ![User Login and Logout Screen](Resources/Login.jpg)
 
 ### Role-Based Access Control & Admin User Management
+![Role-Based Access Control & Admin User Management](Resources/Admin.jpg)
 
 ### Submit Reports
 
