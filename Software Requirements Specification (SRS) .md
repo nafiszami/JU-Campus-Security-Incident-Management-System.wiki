@@ -884,11 +884,185 @@ Students submit _Incident Reports_ (theft, harassment, suspicious activity, vand
 
 #### 3.1.11 User Login & Logout
 
-> _[Add description here]_
+**As a** Registered User
+**I want** to log in using my juniv email address and password
+**So that** I can securely access the system according to my assigned role.
+
+**Acceptance Criteria**
+
+**Scenario: Invalid Login Credentials**
+**Given** I enter an incorrect email address or password,
+**When** I attempt to log in,
+**Then** the system shall deny access and display a generic error message without indicating whether the email address or password is incorrect.
+
+**Scenario: Inactive User Account**
+**Given** my account has been deactivated,
+**When** I attempt to log in,
+**Then** the system shall deny access and display an appropriate message indicating that the account is inactive.
+
+**FR-11.2 User Logout**
+
+**As a** Logged-in User
+**I want** to log out whenever I finish using the system
+**So that** no one else can access my account from the same device.
+
+**Acceptance Criteria**
+
+**Scenario: Logging Out Successfully**
+**Given** I am currently logged in,
+**When** I click the Logout button,
+**Then** the system shall immediately terminate my session and redirect me to the login page.
+
+**Scenario: Access After Logout**
+**Given** I have successfully logged out,
+**When** I try to access a protected page using the previous session,
+**Then** the system shall deny access and require me to log in again.
+
+**FR-11.3 Automatic Session Expiration**
+
+**As a** Logged-in User
+**I want** my session to expire automatically after a period of inactivity
+**So that** my account remains secure if I forget to log out.
+
+**Acceptance Criteria**
+
+**Scenario: Session Timeout**
+**Given** I have been inactive for the configured timeout period,
+**When** the inactivity limit is reached,
+**Then** the system shall automatically log me out and redirect me to the login page.
+
+**Scenario: Active Session**
+**Given** I continue interacting with the system,
+**When** I perform actions before the timeout period expires,
+**Then** the system shall keep my session active without interruption.
+
+**FR-11.4 Invalid Login Error Message**
+
+**As a** User
+**I want** to receive a clear error message when I enter incorrect login credentials
+**So that** I know the login attempt was unsuccessful without exposing sensitive information.
+
+**Acceptance Criteria**
+
+**Scenario: Displaying an Error Message**
+**Given** the login credentials are invalid,
+**When** I submit the login form,
+**Then** the system shall display a generic error message such as "Invalid email or password."
+
+**Scenario: Protecting Sensitive Information**
+**Given** the login attempt fails,
+**When** the error message is displayed,
+**Then** the system shall not reveal whether the email address or the password was incorrect.
+
+**FR-11.5 Change Password**
+
+**As a** User
+**I want** to change my own password from my profile settings
+**So that** I can keep my account secure without contacting the Admin.
+
+**Acceptance Criteria**
+
+**Scenario: Successful Password Change**
+**Given** I am logged in,
+**When** I enter my current password and a valid new password,
+**Then** the system shall update my password successfully and display a confirmation message.
+
+**Scenario: Incorrect Current Password**
+**Given** I enter an incorrect current password,
+**When** I submit the password change request,
+**Then** the system shall reject the request and display an appropriate error message.
+
+**Scenario: Password Validation**
+**Given** the new password does not meet the minimum password requirements,
+**When** I submit the password change request,
+**Then** the system shall reject the password and display the corresponding validation message.
+
+**Business Rules:** Authentication is session-based; users must be provisioned by the Admin; passwords are never stored or transmitted in plaintext.
+
+---
+
 
 #### 3.1.12 Role-Based Access Control & Admin User Management
 
-> _[Add description here]_
+**As an** Admin
+**I want** to create user accounts and assign roles
+**So that** authorized users can access the system with appropriate permissions.
+
+**Acceptance Criteria**
+
+**Scenario: Creating a New User**
+**Given** I am logged in as an Admin,
+**When** I provide the user's name, email, role, and initial password,
+**Then** the system shall create the account successfully and make it available for login.
+
+**Scenario: Duplicate Email**
+**Given** the email address already exists,
+**When** I attempt to create another account with the same email,
+**Then** the system shall reject the request and display an appropriate validation message.
+
+**FR-12.2 Managing User Roles**
+
+**As an** Admin
+**I want** to assign or update user roles
+**So that** users receive permissions appropriate to their responsibilities.
+
+**Acceptance Criteria**
+
+**Scenario: Updating a User Role**
+**Given** a user account exists,
+**When** I change the user's assigned role,
+**Then** the system shall save the new role and apply the updated permissions at the user's next login.
+
+**FR-12.3 Deactivating User Accounts**
+
+**As an** Admin
+**I want** to deactivate user accounts
+**So that** former or unauthorized users cannot access the system while preserving historical records.
+
+**Acceptance Criteria**
+
+**Scenario: Deactivating a User**
+**Given** a user account is active,
+**When** I deactivate the account,
+**Then** the user shall no longer be able to log in, and all existing records associated with that account shall remain unchanged.
+
+**FR-12.4 Enforcing Role-Based Access Control**
+
+**As a** User
+**I want** the system to allow access only to features permitted for my role
+**So that** sensitive information and administrative functions remain protected.
+
+**Acceptance Criteria**
+
+**Scenario: Authorized Access**
+**Given** my role has permission to access a feature,
+**When** I open the feature,
+**Then** the system shall allow access.
+
+**Scenario: Unauthorized Access**
+**Given** my role does not have permission to access a feature,
+**When** I attempt to access it,
+**Then** the system shall deny access and display an authorization error without exposing sensitive information.
+
+**FR-12.5 Updating User Profile**
+
+**As a** Registered User
+**I want** to update my own profile information
+**So that** my personal information remains accurate.
+
+**Acceptance Criteria**
+
+**Scenario: Updating Profile Information**
+**Given** I am logged in,
+**When** I update my name, phone number, or profile picture,
+**Then** the system shall save the changes successfully and display the updated information.
+
+**Scenario: Editing Another User's Profile**
+**Given** I am not an Admin,
+**When** I attempt to edit another user's profile,
+**Then** the system shall deny the request and allow me to edit only my own profile.
+
+**Business Rules:** Only users whose accounts are created by the Admin can log in; each user can only access the features allowed for their role.
 
 ---
 
