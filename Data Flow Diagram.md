@@ -244,7 +244,7 @@ By expanding this process, the Level 2 DFD provides a clearer understanding of h
 
 ## Visual Representation
 
-![Level 2 DFD](Resources/dfd_level2.jpg)
+![Level 2 DFD](Resources/dfdlevel2.png)
 
 ---
 
@@ -351,4 +351,3 @@ All visitor registration, verification, approval, and access activities are reco
 ## Summary
 
 The Level 2 DFD expands the Visitor & Vehicle Management module into detailed sub-processes, illustrating how visitor registration, vehicle management, identity verification, restricted visitor checking, visitor pass generation, and exception handling work together. This detailed decomposition provides a deeper understanding of one of the core modules of the JU Campus Security and Incident Management System and complements the Level 0 and Level 1 DFDs.
-
