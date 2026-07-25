@@ -232,3 +232,123 @@ Overall, the Level 1 DFD demonstrates how the JU Campus Security and Incident Ma
 
 ---
 
+# Level 2 Data Flow Diagram
+
+## Description
+
+The **Level 2 Data Flow Diagram (DFD)** provides a detailed decomposition of the **Visitor & Vehicle Management (Process 2.0)** from the Level 1 DFD. It illustrates the internal workflow involved in visitor registration, vehicle registration, campus entry and exit verification, restricted visitor checking, visitor pass generation, and exception handling.
+
+By expanding this process, the Level 2 DFD provides a clearer understanding of how visitor-related operations are performed and how data moves between users, processes, and databases.
+
+---
+
+## Visual Representation
+
+![Level 2 DFD](Resources/dfd_level2.jpg)
+
+---
+
+# Key Components
+
+## External Entities
+
+### Gate Operator
+
+Registers visitors and vehicles, performs entry and exit verification, and receives visitor passes and access decisions.
+
+### Security Officer
+
+Receives alerts when restricted visitors are detected and monitors visitor-related activities.
+
+### Proctor
+
+Reviews exception requests submitted for restricted visitors and provides approval or rejection decisions.
+
+---
+
+## Sub Processes
+
+### 2.1 Register Visitor
+
+Collects visitor information including personal details, host information, visit purpose, and expected visit duration before storing the information in the Visitor Database.
+
+### 2.2 Register Vehicle
+
+Records vehicle registration details such as vehicle number, vehicle type, and ownership information for campus access.
+
+### 2.3 Verify Entry & Exit
+
+Verifies visitor identity during entry and exit, updates visitor status, and records entry and exit timestamps.
+
+### 2.4 Check Restricted Visitor
+
+Checks the Restricted Visitor Database to determine whether the visitor has been blacklisted or requires additional verification before entry.
+
+### 2.5 Generate Visitor Pass
+
+Generates a digital visitor pass after successful verification and records the activity in the Audit Log.
+
+### 2.6 Handle Exception Request
+
+Forwards restricted visitor requests to the Proctor for approval or rejection before allowing access.
+
+---
+
+## Data Stores
+
+### D2 – Visitor Database
+
+Stores visitor registration information and visit history.
+
+### D3 – Vehicle Database
+
+Stores vehicle registration and entry/exit records.
+
+### D4 – Restricted Visitor Database
+
+Maintains records of restricted or blacklisted visitors.
+
+### D8 – Audit Log
+
+Records visitor registration, entry, exit, approvals, and other visitor-related system activities.
+
+---
+
+# Interactions and Data Flows
+
+## Data Exchange
+
+The Gate Operator initiates visitor registration and entry verification. The system validates visitor information, checks restricted visitor records, generates visitor passes, and stores all related information in the appropriate databases. If a restricted visitor is detected, an alert is sent to the Security Officer and an exception request is forwarded to the Proctor.
+
+## Flow of Information
+
+### From Gate Operator to the System
+
+Visitor information, vehicle information, and entry or exit requests are submitted to the system.
+
+### From System to Gate Operator
+
+The system returns visitor passes, access decisions, and verification results.
+
+### From System to Security Officer
+
+Restricted visitor alerts and visitor verification notifications are sent for security monitoring.
+
+### From System to Proctor
+
+Exception requests for restricted visitors are forwarded for approval or rejection.
+
+### From Databases to Processes
+
+Visitor, vehicle, and restricted visitor records are retrieved whenever verification is required.
+
+### From Processes to Audit Log
+
+All visitor registration, verification, approval, and access activities are recorded for monitoring and future auditing.
+
+---
+
+## Summary
+
+The Level 2 DFD expands the Visitor & Vehicle Management module into detailed sub-processes, illustrating how visitor registration, vehicle management, identity verification, restricted visitor checking, visitor pass generation, and exception handling work together. This detailed decomposition provides a deeper understanding of one of the core modules of the JU Campus Security and Incident Management System and complements the Level 0 and Level 1 DFDs.
+
