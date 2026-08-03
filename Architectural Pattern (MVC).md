@@ -1,14 +1,3 @@
-# Architecture Design
-
-# Model-View-Controller (MVC)
-**Authors:**
-* Abdur Rob Mridha, 
-Tamjidul Islam Mohim, 
-Qazi Ibnul Nafis, 
-Asha Akter, 
-Mymuna Islam, 
-Jannatul Ferdousi
-
 ## Introduction
 
 The **Model-View-Controller (MVC)** architectural pattern is one of the most widely used software architecture patterns for developing web applications. It separates an application into three interconnected components: **Model**, **View**, and **Controller**, allowing each component to focus on a specific responsibility.
@@ -271,6 +260,131 @@ This demonstrates how different Views can interact with the same Model through d
 | Controller | Express.js |
 | Model | Node.js Business Logic |
 | Database | MySQL |
+
+---
+
+# Project Folder Structure
+
+The project follows a **separated frontend/backend structure**, consistent with the React–Express–MySQL stack described above. The backend is organized strictly along MVC lines (models, controllers, routes), while the frontend is organized by feature so that each role's dashboards and screens stay easy to locate.
+
+```text
+csims/
+│
+├── backend/
+│   ├── src/
+│   │   ├── models/
+│   │   │   ├── User.js
+│   │   │   ├── IncidentReport.js
+│   │   │   ├── Visitor.js
+│   │   │   ├── VehicleEntry.js
+│   │   │   ├── GuardSchedule.js
+│   │   │   ├── Attendance.js
+│   │   │   └── RestrictedVisitor.js
+│   │   │
+│   │   ├── controllers/
+│   │   │   ├── authenticationController.js
+│   │   │   ├── incidentController.js
+│   │   │   ├── visitorController.js
+│   │   │   ├── vehicleController.js
+│   │   │   ├── guardController.js
+│   │   │   └── userController.js
+│   │   │
+│   │   ├── routes/
+│   │   │   ├── authRoutes.js
+│   │   │   ├── incidentRoutes.js
+│   │   │   ├── visitorRoutes.js
+│   │   │   ├── vehicleRoutes.js
+│   │   │   ├── guardRoutes.js
+│   │   │   └── userRoutes.js
+│   │   │
+│   │   ├── middleware/
+│   │   │   ├── authMiddleware.js        # session/token verification
+│   │   │   ├── rbacMiddleware.js        # role-based access control
+│   │   │   ├── validateRequest.js       # input validation
+│   │   │   └── auditLogger.js           # writes to the audit log
+│   │   │
+│   │   ├── config/
+│   │   │   ├── db.js                    # MySQL connection setup
+│   │   │   └── env.js                   # environment variable loader
+│   │   │
+│   │   ├── utils/
+│   │   │   ├── notificationService.js
+│   │   │   └── passwordHelper.js
+│   │   │
+│   │   └── app.js                       # Express app initialization
+│   │
+│   ├── server.js                        # entry point, starts the server
+│   ├── package.json
+│   └── .env
+│
+├── frontend/
+│   ├── src/
+│   │   ├── components/
+│   │   │   ├── common/                  # shared UI: buttons, modals, status badges
+│   │   │   ├── auth/
+│   │   │   │   └── LoginPage.jsx
+│   │   │   ├── incidents/
+│   │   │   │   ├── SubmitReportForm.jsx
+│   │   │   │   ├── ViewFilterReports.jsx
+│   │   │   │   └── ReportDetail.jsx
+│   │   │   ├── visitors/
+│   │   │   │   ├── VisitorRegistrationScreen.jsx
+│   │   │   │   └── RestrictedVisitorManagement.jsx
+│   │   │   ├── vehicles/
+│   │   │   │   └── VehicleEntryExitScreen.jsx
+│   │   │   ├── campus/
+│   │   │   │   └── CampusEntryExitScreen.jsx
+│   │   │   ├── guards/
+│   │   │   │   ├── GuardScheduleScreen.jsx
+│   │   │   │   └── GuardAttendanceScreen.jsx
+│   │   │   └── admin/
+│   │   │       └── AdminUserManagement.jsx
+│   │   │
+│   │   ├── pages/
+│   │   │   ├── StudentDashboard.jsx
+│   │   │   ├── SecurityOfficerDashboard.jsx
+│   │   │   ├── GateOperatorDashboard.jsx
+│   │   │   ├── GuardDashboard.jsx
+│   │   │   ├── ProctorDashboard.jsx
+│   │   │   └── AdministratorDashboard.jsx
+│   │   │
+│   │   ├── services/
+│   │   │   └── api.js                   # Axios/fetch calls to backend routes
+│   │   │
+│   │   ├── context/
+│   │   │   └── AuthContext.jsx          # logged-in user + role state
+│   │   │
+│   │   ├── routes/
+│   │   │   └── AppRoutes.jsx            # role-based route protection
+│   │   │
+│   │   ├── App.jsx
+│   │   └── index.js
+│   │
+│   ├── public/
+│   ├── package.json
+│   └── .env
+│
+├── database/
+│   ├── schema.sql                       # table definitions
+│   ├── seed.sql                         # sample/test data
+│   └── migrations/
+│
+├── docs/
+│   ├── SRS.md
+│   ├── ProjectFlowDiagram.md
+│   └── DFD/
+│
+└── README.md
+```
+
+**Notes on the structure**
+
+- `backend/src/models/` contains one file per Model described in Section "MVC Components in Our Project" — each file defines its schema/queries and validation logic, with no knowledge of how data is displayed.
+- `backend/src/controllers/` mirrors the Controllers listed earlier; each controller only orchestrates a Model and returns data, keeping business logic out of the routes.
+- `backend/src/routes/` maps HTTP endpoints to controller functions and is where RBAC/authentication middleware is attached per route.
+- `frontend/src/pages/` holds one dashboard per role (Student, Security Officer, Gate Operator, Guard, Proctor, Administrator), while `frontend/src/components/` groups the reusable screens by feature area (incidents, visitors, vehicles, campus entry/exit, guards, admin) so a component can be reused across multiple dashboards, echoing the "one Model can serve multiple Views" advantage discussed above.
+- `database/` keeps schema and migration files separate from application code, so the database structure can evolve independently of the backend logic.
+- `docs/` is where the SRS, project flow diagram, and DFDs produced earlier in this project live alongside the codebase.
 
 ---
 
