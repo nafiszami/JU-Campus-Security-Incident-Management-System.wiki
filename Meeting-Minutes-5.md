@@ -1,10 +1,10 @@
 ## Meeting Minutes 5
 
-**Date/Location:** 16-August-2026 at 12:00 PM in CSE-102
-**Meeting Chair:** Tamjidul Islam Mohim
-**Meeting Notetaker:** Abdur Rob Mridha
-**Attendees:** Abdur Rob Mridha (ARM), Tamjidul Islam Mohim (TIM), Qazi Ibnul Nafis (QIN), Asha Akter (AA), Mymuna Islam (MI), Jannatul Ferdousi (JF)
-**End Time:** 12:45 pm
+- **Date/Location:** 16-August-2026 at 12:00 PM in CSE-102
+- **Meeting Chair:** Tamjidul Islam Mohim
+- **Meeting Notetaker:** Abdur Rob Mridha
+- **Attendees:** Abdur Rob Mridha (ARM), Tamjidul Islam Mohim (TIM), Qazi Ibnul Nafis (QIN), Asha Akter (AA), Mymuna Islam (MI), Jannatul Ferdousi (JF)
+- **End Time:** 12:45 pm
 
 ### Discussion
 - AA, MI, and JF presented their researched Unit Testing tools, comparing their advantages, disadvantages, and suitability for the CSIMS project.
