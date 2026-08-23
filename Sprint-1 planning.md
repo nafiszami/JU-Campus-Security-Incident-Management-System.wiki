@@ -19,7 +19,7 @@
 | Action                        | Allocated team members | Deadline   | Estimated Time for Completion (in hours) |
 | ----------------------------- | ---------------------- | ---------- | ---------------------------------------: |
 | Submit Reports                | ARM                    | 29/08/2026 |                                       15 |
-| View & Filter Reports         | TIM                    | 29/08/2026 |                                       16 |
+| Assign Report                 | TIM                    | 29/08/2026 |                                       16 |
 | Register Visitor              | QIN                    | 29/08/2026 |                                       15 |
 | Restricted Visitor Management | AA                     | 29/08/2026 |                                       15 |
 | Guard Scheduling              | MI                     | 29/08/2026 |                                       16 |
