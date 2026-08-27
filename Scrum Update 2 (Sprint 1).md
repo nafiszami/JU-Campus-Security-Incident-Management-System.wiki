@@ -10,7 +10,7 @@
 
 | Name | What did you work on the previous days | What will you do next | Any blockers |
 |------|----------------------------------------|------------------------|---------------|
-| **Abdur Rob Mridha (ARM)** | Toggl set up properly (previously struggling with the interface), added Project structure and implement Incident data model part with documentation. | Controller + Routes, Upload middleware and Auth middleware. Implementing Frontend + Integration | Testing Routes + fetching, Testing for QA using test suite .
+| **Abdur Rob Mridha (ARM)** | Toggl set up properly (previously struggling with the interface), added Project structure and implement Incident data model part with documentation. | Controller + Routes, Upload middleware and Auth middleware. Implementing Frontend + Integration. Testing Routes + fetching, Testing for QA using test suite .
  | Toggl interface, unintentionally PR in GitHub then closed it, facing coding standard and documentation syntax. |
 | **Tamjidul Islam Mohim (TIM)** | Setup database locally, create assignmenthistory and auditlog model. | Controller configuration and routes, will implement my portion of incident model when member 1 PRs it. | Faced issues about running schema, trying to test model without creating schema tables. |
 | **Qazi Ibnul Nafis (QIN)** | Completed Toggl setup, added project configuration files, implemented visitor model and controller for register visitor feature. | Will implement the route and test the API. Add JsDocs documentation. | Faced issues while setting and inviting teammates to Toggl. The interface was bit confusing because there are two versions of Toggl. |
