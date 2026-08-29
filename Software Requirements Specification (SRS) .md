@@ -453,33 +453,58 @@ Students submit _Incident Reports_ (theft, harassment, suspicious activity, vand
 #### 3.1.3 Assign Report
 
 
-**As a** Security Officer
-**I want** to assign incident reports to the appropriate security officer or response team
+**As a** Head Security Officer
+**I want** to assign incident reports to the appropriate security officer
 **So that** each reported incident can be investigated by the responsible personnel and resolved efficiently.
 
 **Acceptance Criteria**
 
-**FR-3.1 — Assigning a Pending Report**
+**FR-3.1 — Head Security Officer Authorization**
+**Given** a user attempts to access the incident assignment functionality, 
+**When** the system verifies the user's role and privileges, 
+**Then** only an authorized Head Security Officer shall be permitted to assign or reassign incident reports, and unauthorized users shall be denied access.
+
+**FR-3.2 — Assigning a Pending Report**
 **Given** a report that is just created and its status is Pending,
 **When** I assign the report to the selected security officer or response team,
 **Then** the report shall be assigned to the designated officer, the status shall change from Pending to Assigned, the date and time of assignment shall be stored, and the designated officer shall be informed of the new task.
 
-**FR-3.2 — Reassigning an Assigned Report**
+**FR-3.3 — Checking Officer Availability**
+**Given** the Head Security Officer wants to assign an incident report,
+**When** the system retrieves the active security officers,
+**Then** the system shall indicate whether each officer is available based on their current active assignments, and an officer with an active assignment shall be considered unavailable.
+
+**FR-3.4 — Reassigning an Assigned Report**
 **Given** the report is already assigned,
 **When** I choose another security officer for reassignment,
 **Then** the officer assigned to the report shall be updated, the reassignment data (former assignee, new assignee, date and time, reason) shall be saved, and the new assignee shall be informed of the new task.
 
-**FR-3.3 — No Assigning or Reassigning a Closed Report**
+**FR-3.5 — Reassignment Reason Requirement**
+**Given** a report is already assigned to a security officer,
+**When** I attempt to reassign the report to another officer,
+**Then** a reason for the reassignment shall be required, and the reassignment shall not take place if no reason is provided.
+
+**FR-3.6 — Valid Officer Assignment**
+**Given** I select a security officer for an incident report,
+**When** the system validates the selected officer,
+**Then** the assignment shall only proceed if the selected user is an active Security Officer and is eligible to receive the report.
+
+**FR-3.7 — No Assigning or Reassigning a Closed Report**
 **Given** the report status is Closed,
 **When** I try to assign or reassign the report,
 **Then** a warning message shall appear on the screen and the assignment shall not take place.
 
-**FR-3.4 — Looking at Assignment History**
+**FR-3.8 — Looking at Assignment History**
 **Given** a report is assigned,
 **When** I view the report details,
 **Then** the system shall display the name of the assigned officer, the current status of the report (Assigned, Under Investigation, Resolved, Closed), the date and time of assignment, and the full assignment history.
 
-**Business Rules:** Assignment or reassignment of an incident report is allowed only to Security Officers and Administrators; each incident report shall have its initial status set to Pending; only one officer can be assigned to a report at a time; after a successful assignment the status shall automatically change to Assigned; the sequence of statuses is Pending → Assigned → Under Investigation → Resolved → Closed; the date and time of assignment are automatically recorded; all reassignment data are recorded in the assignment history; the assigned officer is notified every time he or she is assigned to a new report; reports with status Closed cannot be reassigned; all assignment data are logged in the audit log.
+**FR-3.9 — Assignment and Reassignment Audit Logging**
+**Given**an incident report is successfully assigned or reassigned,
+**When**the assignment operation is completed,
+**Then** the system shall record the operation in the audit log, including the user performing the action and the details of the assignment or reassignment.
+
+**Business Rules:** Assignment or reassignment of an incident report is allowed only to Head Security Officers; each incident report shall have its initial status set to Pending; only one officer can be assigned to a report at a time; an officer with an active assignment shall be considered unavailable for another active report; after a successful assignment the status shall automatically change to Assigned; the sequence of statuses is Pending → Assigned → Under Investigation → Resolved → Closed; the date and time of assignment are automatically recorded; all reassignment data are recorded in the assignment history; the assigned officer is notified every time he or she is assigned to a new report; reports with status Closed cannot be reassigned; all assignment data are logged in the audit log.
 
 ---
 
