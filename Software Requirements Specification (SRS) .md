@@ -511,49 +511,125 @@ Students submit _Incident Reports_ (theft, harassment, suspicious activity, vand
 #### 3.1.4 Update / Close Report
 
 **As a** Security Officer
-**I want** to update the status and investigation details of an assigned incident report and close it after the issue has been resolved
-**So that** the progress of each incident can be tracked accurately, stakeholders remain informed, and completed cases are properly documented.
+
+**I want** to update the status and investigation details of an assigned incident report, review resolved reports, and close reports after the issue has been resolved
+
+**So that** the progress of each incident can be tracked accurately, investigation findings are properly documented, and completed cases can be reviewed and closed appropriately.
 
 **Acceptance Criteria**
 
-**FR-4.1 — Reporting Status Update to "Under Investigation"**
-**Given** the report has already been assigned to the Security Officer,
-**When** the reporting status is updated to "Under Investigation",
-**Then** the reporting status shall be updated accordingly, the date and time of the status update shall be automatically tracked, and the most recent status shall be provided for authorized users.
+**FR-4.1 — Updating an Assigned Report to "Under Investigation"**
 
-**FR-4.2 — Reporting Status Update to "Resolved"**
-**Given** the assigned Security Officer has finished the investigation,
-**When** the reporting status is updated to "Resolved" with investigation findings added,
-**Then** the investigation summary shall be saved, the reporting status shall be updated to Resolved, and the date and time of the status update shall be automatically tracked.
+**Given** an incident report has already been assigned to a Security Officer,
 
-**FR-4.3 — Reporting Closure**
-**Given** the reporting status is "Resolved",
-**When** "Close report" is chosen,
-**Then** the reporting status shall be updated to "Closed", the closing date and time shall be recorded, and the report shall become read-only for everyone except Administrators.
+**When** the assigned Security Officer starts the investigation and updates the status to "Under Investigation",
 
-**FR-4.4 — Reporting Progress Check**
-**Given** there is a report in the system,
-**When** the report information is viewed,
-**Then** the current status of the report shall be shown, along with the assigned Security Officer, the investigation history, and all previous status updates with their dates and times.
+**Then** the report status shall be updated to "Under Investigation", the date and time of the update shall be automatically recorded, and the updated status shall be available to authorized users.
 
-**FR-4.5 — Disallowing Invalid Status Updates**
-**Given** the reporting status is "Closed",
-**When** an attempt is made to change the reporting status,
-**Then** a warning message shall be shown and the reporting status shall not be changed unless done by an Administrator.
+**FR-4.2 — Resolving an Incident Report**
 
-**Business Rules:** The assigned Security Officer or Administrator is allowed to update or close an incident report; report statuses shall follow the sequence Pending → Assigned → Under Investigation → Resolved → Closed; a report can be marked "Resolved" only if its current status is "Under Investigation"; a report can be marked "Closed" only if its current status is "Resolved"; each status update automatically includes date and time tracking; investigation findings are required for marking a report as "Resolved"; reports marked "Closed" become read-only for everyone except Administrators; the system provides a complete history of all status updates; students can check the current status only of the reports they submitted.
+**Given** an incident report is currently "Under Investigation",
+
+**When** the assigned Security Officer completes the investigation and updates the status to "Resolved" with investigation findings,
+
+**Then** the investigation findings shall be saved, the report status shall be updated to "Resolved", and the date and time of resolution shall be automatically recorded.
+
+**FR-4.3 — Investigation Findings Requirement**
+
+**Given** an incident report is currently "Under Investigation",
+
+**When** the assigned Security Officer attempts to mark the report as "Resolved" without providing investigation findings,
+
+**Then** the system shall reject the update and display a warning indicating that investigation findings are required.
+
+**FR-4.4 — Moving Resolved Reports to Completed**
+
+**Given** an incident report has been marked as "Resolved",
+
+**When** the Security Officer views their assigned reports,
+
+**Then** the resolved report shall no longer appear in the active reports and shall be available in the completed reports.
+
+**FR-4.5 — Head Security Officer Review of Resolved Reports**
+
+**Given** an incident report has been marked as "Resolved",
+
+**When** the Head Security Officer reviews the report,
+
+**Then** the system shall display the investigation findings, assigned Security Officer, current status, relevant timestamps, assignment history, and status history before the report is closed.
+
+**FR-4.6 — Closing a Resolved Report**
+
+**Given** an incident report has been marked as "Resolved",
+
+**When** the Head Security Officer chooses to close the report,
+
+**Then** the report status shall be updated to "Closed", the closing date and time shall be automatically recorded, and a closure entry shall be added to the report history.
+
+**FR-4.7 — Head Security Officer Closure Authorization**
+
+**Given** an incident report is currently "Resolved",
+
+**When** a user attempts to close the report,
+
+**Then** only the Head Security Officer shall be authorized to close the report, while a non-head Security Officer shall be denied access.
+
+**FR-4.8 — Preventing Invalid Status Transitions**
+
+**Given** an incident report has a current status,
+
+**When** a user attempts to change the status,
+
+**Then** the system shall only allow the following status sequence:
+
+`Pending → Assigned → Under Investigation → Resolved → Closed`
+
+**And** any invalid status transition shall be rejected with an appropriate warning message.
+
+**FR-4.9 — Closed Report Read-Only**
+
+**Given** an incident report has been marked as "Closed",
+
+**When** a user attempts to modify its assignment, status, or investigation details,
+
+**Then** the system shall reject the modification and preserve the report as read-only.
+
+**FR-4.10 — Reassignment Notification**
+
+**Given** an incident report is already assigned to a Security Officer,
+
+**When** the Head Security Officer reassigns the report to another Security Officer,
+
+**Then** the report shall be removed from the previous officer's active reports, assigned to the new officer, and the reassignment shall be recorded in the assignment history.
+
+**FR-4.11 — Security Officer Report Visibility**
+
+**Given** a Security Officer is logged into the system,
+
+**When** the officer views incident reports,
+
+**Then** the officer shall only be able to view reports assigned to them, while reports assigned to other Security Officers shall remain inaccessible.
+
+**FR-4.12 — Head Security Officer Report Visibility**
+
+**Given** a Head Security Officer is logged into the system,
+
+**When** the Head Security Officer views incident reports,
+
+**Then** the Head Security Officer shall be able to view reports across all statuses and assignments.
+
+**FR-4.13 — Status and Investigation History**
+
+**Given** an authorized user views an incident report,
+
+**When** the report review information is requested,
+
+**Then** the system sh
+
+**Business Rules:** The assigned Security Officer is allowed to update the investigation status and details of an incident report; only the Head Security Officer is allowed to close a report; report statuses shall follow the sequence Pending → Assigned → Under Investigation → Resolved → Closed; a report can be marked "Under Investigation" only if its current status is "Assigned"; a report can be marked "Resolved" only if its current status is "Under Investigation"; investigation findings are required for marking a report as "Resolved"; a report can be marked "Closed" only if its current status is "Resolved"; each status update automatically includes date and time tracking; closing a report automatically records the closing date and time; reports marked "Closed" become read-only and cannot be modified through normal Security Officer operations; when a report is reassigned, it is removed from the previous officer's active reports and assigned to the new Security Officer, with the reassignment recorded in the assignment history; Security Officers can only view reports assigned to them; Head Security Officers can view reports regardless of their assignment or current status; Resolved reports no longer appear in the Security Officer's active reports and are available as completed reports; the system maintains the available history of status updates, investigation findings, and assignments; invalid status transitions shall be rejected by the system.
 
 ---
 
-=======
-
-> _[Add description here]_
-
-#### 3.1.4 Update / Close Report
-
-> _[Add description here]_
->
-> > > > > > > 614132a (added user story for guard scheduling and attendance)
 
 #### 3.1.5 Register Visitor
 
